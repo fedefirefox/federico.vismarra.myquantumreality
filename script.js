@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderPapers("all");
     setupFilters();
     setupPublicationFilters();
-    setupScrollEffects();
+    setupResearchFilm();
     setupNavigationState();
 });
 
@@ -422,87 +422,52 @@ function setupPublicationFilters() {
     controls.addEventListener("change", filterPublications);
 }
 
-function setupScrollEffects() {
-    const toggle = document.getElementById("scroll-effects-toggle");
-    const opening = document.querySelector(".opening");
-    const about = document.getElementById("about");
-    const header = document.querySelector(".site-header");
-    const root = document.documentElement;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const storageKey = "federico-vismarra-scroll-effects";
-    let choice = null;
-    let enabled = false;
-    let frame = 0;
-    let apertureFrame = -1;
-
-    try {
-        const saved = sessionStorage.getItem(storageKey);
-        if (saved === "on" || saved === "off") {
-            choice = saved;
-        }
-    } catch {
-        // The control also works when browser storage is unavailable.
+function setupResearchFilm() {
+    if (!("IntersectionObserver" in window)) {
+        return;
     }
 
-    const clamp = (value) => Math.min(1, Math.max(0, value));
+    const film = document.querySelector(".research-film");
+    const video = film.querySelector("video");
+    const reduction = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const minimumVisible = 0.32;
+    let visible = false;
 
-    const draw = () => {
-        frame = 0;
-        if (!enabled) {
+    const hideVideo = () => film.classList.remove("is-playing");
+    const syncPlayback = () => {
+        if (reduction.matches || !visible) {
+            video.pause();
+            hideVideo();
             return;
         }
 
-        const openingTop = opening.getBoundingClientRect().top;
-        const paperTop = about.getBoundingClientRect().top;
-        const viewHeight = window.innerHeight;
-        const openingTravel = Math.max(1, paperTop - openingTop - viewHeight * 0.48);
-        const camera = clamp((header.offsetHeight - openingTop) / openingTravel);
-        const paper = clamp((viewHeight - paperTop) / (viewHeight * 0.58));
-        const scrollable = Math.max(1, root.scrollHeight - root.clientHeight);
-        const reading = clamp(window.scrollY / scrollable);
-        const nextApertureFrame = Math.round(41 * clamp((camera - 0.04) / 0.72));
-
-        if (nextApertureFrame !== apertureFrame) {
-            apertureFrame = nextApertureFrame;
-            // The Blender render is a seven-column, six-row frame sheet.
-            opening.style.setProperty("--aperture-column", String(apertureFrame % 7));
-            opening.style.setProperty("--aperture-row", String(Math.floor(apertureFrame / 7)));
+        if (!video.hasAttribute("src")) {
+            video.src = video.dataset.source;
         }
-
-        opening.style.setProperty("--opening-progress", String(camera * (1.18 - 0.18 * camera)));
-        opening.style.setProperty("--paper-progress", String(paper));
-        root.style.setProperty("--reading-progress", String(reading));
+        if (video.ended) {
+            video.currentTime = 0;
+        }
+        video.play().catch(() => {
+            if (video.paused) {
+                hideVideo();
+            }
+        });
     };
 
-    const scheduleDraw = () => {
-        if (enabled && !frame) {
-            frame = requestAnimationFrame(draw);
+    video.addEventListener("playing", () => {
+        if (visible && !reduction.matches) {
+            film.classList.add("is-playing");
         }
-    };
-
-    const applyPreference = () => {
-        enabled = choice === null ? !preference.matches : choice === "on";
-        root.dataset.scrollEffects = enabled ? "on" : "off";
-        toggle.textContent = enabled ? "Pause motion" : "Enable motion";
-        scheduleDraw();
-    };
-
-    toggle.addEventListener("click", () => {
-        choice = enabled ? "off" : "on";
-        try {
-            sessionStorage.setItem(storageKey, choice);
-        } catch {
-            // Keep the choice until this page is closed when storage is unavailable.
-        }
-        applyPreference();
     });
+    video.addEventListener("ended", hideVideo);
+    video.addEventListener("error", hideVideo);
 
-    preference.addEventListener("change", applyPreference);
-    window.addEventListener("scroll", scheduleDraw, { passive: true });
-    window.addEventListener("resize", scheduleDraw);
-    window.addEventListener("pageshow", scheduleDraw);
-    applyPreference();
-    toggle.hidden = false;
+    const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= minimumVisible;
+        syncPlayback();
+    }, { threshold: minimumVisible });
+    observer.observe(film);
+    reduction.addEventListener("change", syncPlayback);
 }
 
 function setupNavigationState() {

@@ -1,6 +1,6 @@
 :root {
-    --paper: #f7f5f4;
-    --paper-soft: #fdfbfa;
+    --paper: #f5f0ea;
+    --paper-soft: #fffaf5;
     --ink: #151515;
     --muted: #595350;
     --line: #e3d7d3;
@@ -19,8 +19,11 @@
 }
 
 html {
-    scroll-behavior: smooth;
     scroll-padding-top: 6rem;
+}
+
+html[data-scroll-effects="on"] {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -76,11 +79,12 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    padding: 1rem clamp(1rem, 4vw, 4rem);
-    background: rgb(253 251 250 / 0.9);
-    border-bottom: 1px solid rgb(227 215 211 / 0.86);
-    backdrop-filter: blur(18px);
+    gap: clamp(0.6rem, 2.4vw, 2rem);
+    padding: 0.76rem clamp(1rem, 4.5vw, 4.75rem);
+    color: #fff8f3;
+    background: rgb(26 14 18 / 0.96);
+    border-bottom: 1px solid rgb(255 221 213 / 0.17);
+    backdrop-filter: blur(16px);
 }
 
 .brand {
@@ -95,8 +99,8 @@ a {
     width: 2.65rem;
     height: 2.65rem;
     place-items: center;
-    color: var(--white);
-    background: var(--cardinal);
+    color: var(--cardinal-dark);
+    background: #fff3eb;
     border-radius: 50%;
     font-size: 0.72rem;
     font-weight: 800;
@@ -114,15 +118,16 @@ a {
 }
 
 .brand small {
-    color: var(--muted);
+    color: #e6c6c3;
     font-size: 0.78rem;
 }
 
 .site-nav {
     display: flex;
     align-items: center;
-    gap: clamp(0.75rem, 3vw, 2rem);
-    color: var(--muted);
+    gap: clamp(0.65rem, 2.3vw, 1.9rem);
+    margin-inline-start: auto;
+    color: #f1d9d4;
     font-size: 0.95rem;
     font-weight: 700;
 }
@@ -138,7 +143,7 @@ a {
     bottom: -0.35rem;
     left: 0;
     height: 2px;
-    background: var(--cardinal);
+    background: #f0a0a5;
     content: "";
     transform: scaleX(0);
     transform-origin: center;
@@ -147,7 +152,7 @@ a {
 
 .site-nav a:hover,
 .site-nav a[aria-current="location"] {
-    color: var(--ink);
+    color: #fffaf6;
 }
 
 .site-nav a:hover::after,
@@ -155,42 +160,156 @@ a {
     transform: scaleX(1);
 }
 
-.hero {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(18rem, 0.7fr);
-    gap: clamp(2rem, 7vw, 7rem);
-    align-items: center;
-    min-height: min(45rem, calc(100vh - 5rem));
-    padding: clamp(3rem, 6vw, 5.8rem) clamp(1rem, 5vw, 5rem) clamp(5rem, 9vw, 8rem);
-    overflow: hidden;
-    overflow: clip;
-    color: #fff8f6;
-    background:
-        radial-gradient(ellipse at 83% 20%, rgb(218 106 113 / 0.22), transparent 58%),
-        linear-gradient(120deg, #271416, #54171c 63%, #71181c);
+.site-header :focus-visible {
+    outline-color: #ffe5de;
 }
 
-.hero::after {
+.scroll-effects-toggle {
+    min-height: 2.3rem;
+    padding: 0.42rem 0.76rem;
+    border: 1px solid #f0b2b6;
+    border-radius: 999px;
+    color: #fff8f3;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+html[data-scroll-effects="off"] .scroll-effects-toggle,
+.scroll-effects-toggle:hover {
+    color: #34151b;
+    background: #ffe6df;
+}
+
+.opening {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: clip;
+    background: #201016;
+}
+
+.opening-stage,
+.opening-story {
+    grid-area: 1 / 1;
+}
+
+.opening-stage {
+    --beamline-position: 68%;
     position: absolute;
-    right: clamp(1rem, 5vw, 5rem);
-    bottom: 2rem;
-    width: min(28rem, 34vw);
-    height: min(28rem, 34vw);
-    background:
-        linear-gradient(rgb(255 224 215 / 0.19), rgb(255 224 215 / 0.19)) 50% 50% / 1px 100% no-repeat,
-        linear-gradient(90deg, rgb(255 224 215 / 0.19), rgb(255 224 215 / 0.19)) 50% 50% / 100% 1px no-repeat;
-    border: 1px solid rgb(255 224 215 / 0.27);
-    border-radius: 50%;
-    content: "";
-    opacity: 0.65;
+    z-index: 0;
+    inset: 0 0 auto;
+    align-self: start;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    container-type: size;
+    background: radial-gradient(ellipse at 75% 42%, #5e2027, #1c0d13 69%);
     pointer-events: none;
+}
+
+.opening-view {
+    position: absolute;
+    inset: 0;
+    transform-origin: 72% 46%;
+}
+
+.opening-plate {
+    position: absolute;
+    top: 50%;
+    left: var(--beamline-position);
+    width: max(100%, calc(100cqh * 1586 / 992));
+    aspect-ratio: 1586 / 992;
+    translate: calc(0% - var(--beamline-position)) -50%;
+}
+
+.opening-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.opening-overlay {
+    z-index: 2;
+}
+
+.opening-interaction {
+    position: absolute;
+    /* Keep the render aligned with the center of the aperture in the beamline image. */
+    top: 51.11%;
+    left: 85.31%;
+    width: 15.64%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    translate: -50% -50%;
+}
+
+.opening-interaction img {
+    position: absolute;
+    max-width: none;
+    width: 700%;
+    height: 600%;
+}
+
+.opening-stage::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgb(23 11 17 / 0.93), rgb(23 11 17 / 0.77) 34%, rgb(23 11 17 / 0.11) 67%),
+        linear-gradient(0deg, rgb(25 11 17 / 0.64), transparent 43%);
+    content: "";
+}
+
+.opening-iris {
+    position: absolute;
+    z-index: 2;
+    top: 51%;
+    right: 0;
+    width: min(33vw, 32rem);
+    aspect-ratio: 1;
+    border: 1px solid rgb(255 208 195 / 0.32);
+    border-radius: 50%;
+    opacity: 0.5;
+    translate: 0 -50%;
+}
+
+.opening-iris::after {
+    position: absolute;
+    inset: -0.9rem;
+    border: 1px solid transparent;
+    border-block-color: rgb(255 207 193 / 0.38);
+    border-radius: inherit;
+    content: "";
+    transform: rotate(-18deg);
+}
+
+.opening-story {
+    position: relative;
+    z-index: 1;
+    display: flow-root;
+    min-width: 0;
+}
+
+.hero {
+    position: relative;
+    display: flex;
+    min-height: calc(100vh - 4.25rem);
+    min-height: calc(100svh - 4.25rem);
+    align-items: center;
+    padding: clamp(3rem, 6vw, 5.4rem) clamp(1.3rem, 8vw, 8.7rem) 6rem;
+    color: #fff8f6;
 }
 
 .hero-copy {
     position: relative;
     z-index: 1;
-    max-width: 58rem;
+    max-width: 42rem;
 }
 
 .hero-copy > .eyebrow {
@@ -198,14 +317,70 @@ a {
 }
 
 .hero-copy h1 {
-    margin-bottom: 0.85rem;
-    font-size: clamp(3.05rem, 7vw, 6.55rem);
-    line-height: 0.96;
-    letter-spacing: -0.045em;
+    margin-bottom: 1.4rem;
+    font-size: clamp(4.2rem, 10vw, 10rem);
+    line-height: 0.86;
+    letter-spacing: -0.065em;
 }
 
 .hero-copy :focus-visible {
     outline-color: #fff8f6;
+}
+
+.opening-next {
+    position: absolute;
+    right: clamp(1.3rem, 8vw, 8.7rem);
+    bottom: 1.7rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #fff7f0;
+    font-size: 0.81rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.opening-next span {
+    display: grid;
+    width: 2.45rem;
+    height: 2.45rem;
+    place-items: center;
+    border: 1px solid rgb(255 216 207 / 0.68);
+    border-radius: 50%;
+    font-size: 1.12rem;
+}
+
+.opening-next:focus-visible {
+    outline-color: #fff7f0;
+}
+
+.opening-approach {
+    height: clamp(2rem, 11svh, 6rem);
+}
+
+html[data-scroll-effects="on"] .opening-stage {
+    position: sticky;
+    inset: 0 auto auto;
+}
+
+html[data-scroll-effects="on"] .opening-view {
+    transform: translate3d(calc(-23% * var(--opening-progress, 0)), calc(-3% * var(--opening-progress, 0)), 0)
+        scale(calc(1 + 0.84 * var(--opening-progress, 0)));
+}
+
+html[data-scroll-effects="on"] .opening-interaction img {
+    transform: translate3d(calc(-100% * var(--aperture-column, 0) / 7), calc(-100% * var(--aperture-row, 0) / 6), 0);
+}
+
+html[data-scroll-effects="on"] .opening-iris {
+    transform: translateX(calc(-21vw * var(--opening-progress, 0)))
+        rotate(calc(57deg * var(--opening-progress, 0)))
+        scale(calc(0.86 + 0.64 * var(--opening-progress, 0)));
+    opacity: calc(0.58 - 0.43 * var(--opening-progress, 0));
+}
+
+html[data-scroll-effects="on"] .hero-copy:not(:focus-within) {
+    translate: 0 calc(-2.6rem * var(--opening-progress, 0));
 }
 
 .pulse-scene {
@@ -301,7 +476,7 @@ h3 {
     flex-wrap: wrap;
     gap: 0.28rem;
     align-items: center;
-    margin-bottom: 1.05rem;
+    margin-top: 0.85rem;
     padding: 0.28rem;
     background: #fff8f6;
     border: 1px solid #fff8f6;
@@ -366,31 +541,11 @@ h3 {
 
 .hero-lede {
     max-width: 42rem;
-    margin-bottom: 1.25rem;
+    margin: 1.1rem 0 1.75rem;
     color: #f8e7e2;
     font-size: clamp(1.05rem, 2vw, 1.32rem);
 }
 
-.hero-snapshot {
-    display: grid;
-    max-width: 46rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    overflow: hidden;
-    margin-bottom: 1.5rem;
-    background: rgb(255 222 215 / 0.18);
-    border: 1px solid rgb(255 222 215 / 0.2);
-    border-radius: var(--radius);
-    box-shadow: 0 12px 30px rgb(45 27 26 / 0.08);
-}
-
-.hero-snapshot div {
-    min-height: 4.65rem;
-    padding: 0.85rem;
-    background: rgb(61 20 22 / 0.8);
-}
-
-.hero-snapshot span,
 .timeline-hint {
     display: block;
     color: var(--cardinal-dark);
@@ -398,17 +553,6 @@ h3 {
     font-weight: 900;
     letter-spacing: 0.11em;
     text-transform: uppercase;
-}
-
-.hero-snapshot strong {
-    display: block;
-    margin-top: 0.35rem;
-    font-size: 0.95rem;
-    line-height: 1.25;
-}
-
-.hero-snapshot span {
-    color: #f8cfc9;
 }
 
 .hero-actions {
@@ -469,10 +613,10 @@ h3 {
     justify-self: end;
     padding: clamp(1.2rem, 3vw, 1.8rem);
     color: var(--ink);
-    background: var(--paper-soft);
-    border: 1px solid rgb(255 224 215 / 0.65);
+    background: #fffdf9;
+    border: 1px solid var(--line);
     border-radius: 1.2rem;
-    box-shadow: 0 28px 76px rgb(18 7 8 / 0.31);
+    box-shadow: 0 18px 55px rgb(35 11 15 / 0.10);
 }
 
 .profile-heading {
@@ -615,8 +759,8 @@ h3 {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    max-width: 72rem;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
     padding: clamp(1.5rem, 5vw, 3.75rem);
     color: #fff8f6;
     background: #401719;
@@ -649,6 +793,7 @@ h3 {
     border-radius: var(--radius);
     font-weight: 700;
     text-decoration-color: rgb(255 238 231 / 0.6);
+    gap: 0.45rem;
 }
 
 .current-research a:focus-visible {
@@ -664,6 +809,53 @@ h3 {
 .current-research p:not(.eyebrow) {
     max-width: 43rem;
     color: #f8e4e1;
+}
+
+.research-section {
+    background: #27151a;
+    color: #fff7f1;
+}
+
+.research-layout {
+    display: grid;
+    max-width: 81rem;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+    gap: clamp(1rem, 2.5vw, 2.6rem);
+}
+
+.research-layout .latest-paper {
+    display: grid;
+    align-content: center;
+    margin: 0;
+    padding: clamp(1.5rem, 3.5vw, 3rem);
+    color: var(--ink);
+    background: #fff8f2;
+}
+
+.research-section .area-slider {
+    max-width: 81rem;
+    margin: clamp(1.5rem, 3vw, 2.8rem) auto 0;
+}
+
+.research-section .area-slider-header > .eyebrow {
+    color: #f7c9c8;
+}
+
+.research-section .area-progress {
+    background: rgb(255 229 222 / 0.21);
+}
+
+.research-section .area-dot {
+    background: rgb(255 229 222 / 0.37);
+}
+
+.research-section .area-dot.active {
+    background: #f6b9bc;
+}
+
+.research-section :focus-visible {
+    outline-color: #f5b8ba;
 }
 
 .intro-band {
@@ -1140,19 +1332,41 @@ h3 {
 
 .about-section {
     position: relative;
+    isolation: isolate;
     z-index: 2;
-    margin-top: -1.65rem;
-    border-radius: 1.7rem 1.7rem 0 0;
+    max-width: 94rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 6rem) clamp(1rem, 8vw, 8.7rem);
+    border-radius: 1.65rem 1.65rem 0 0;
+}
+
+.about-section::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
     background:
-        linear-gradient(90deg, rgb(var(--cardinal-rgb) / 0.085), transparent 50%),
+        radial-gradient(ellipse at 9% 0, rgb(var(--cardinal-rgb) / 0.10), transparent 47%),
         var(--paper-soft);
+    box-shadow: 0 -16px 52px rgb(23 9 11 / 0.18);
+    content: "";
 }
 
 .about-layout {
     display: grid;
-    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+    max-width: 81rem;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: clamp(2rem, 6vw, 6rem);
     align-items: start;
+}
+
+html[data-scroll-effects="on"] .about-section::before {
+    transform: scaleX(calc(0.89 + 0.11 * var(--paper-progress, 1)));
+}
+
+html[data-scroll-effects="on"] .about-layout > :not(:focus-within) {
+    translate: 0 calc(2rem * (1 - var(--paper-progress, 1)));
 }
 
 .about-layout > *,
@@ -1167,6 +1381,15 @@ h3 {
 .about-copy {
     color: var(--muted);
     font-size: 1.12rem;
+}
+
+.about-copy h2 {
+    max-width: 12ch;
+    margin-bottom: 1.3rem;
+    color: var(--ink);
+    font-size: clamp(2.4rem, 6.7vw, 5.6rem);
+    letter-spacing: -0.055em;
+    line-height: 0.94;
 }
 
 .about-copy p:last-child {
@@ -1444,160 +1667,93 @@ h3 {
     }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll(root block)) {
-        .site-header::after {
-            position: absolute;
-            inset: auto 0 -1px;
-            height: 2px;
-            background: linear-gradient(90deg, var(--cardinal-dark), var(--cardinal));
-            content: "";
-            pointer-events: none;
-            transform-origin: left center;
-            animation: reading-progress auto linear both;
-            animation-timeline: scroll(root block);
-        }
+html[data-scroll-effects="on"] .site-header::after {
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #ee9a9e, #ffd5c6);
+    content: "";
+    pointer-events: none;
+    transform: scaleX(var(--reading-progress, 0));
+    transform-origin: left center;
+}
 
-        @keyframes reading-progress {
-            from { transform: scaleX(0); }
-            to { transform: scaleX(1); }
-        }
+@supports (animation-timeline: view()) and (animation-range: entry) {
+    html[data-scroll-effects="on"] .pulse-scene {
+        view-timeline-name: --pulse-passage;
     }
 
-    @supports (animation-timeline: view()) and (animation-range: entry) {
-        .hero {
-            view-timeline-name: --hero-scroll;
-        }
+    html[data-scroll-effects="on"] .pulse-beam::before {
+        animation: beam-drift auto linear both;
+        animation-timeline: --pulse-passage;
+        animation-range: entry 0% exit 85%;
+    }
 
-        .hero-copy:not(:focus-within) {
-            animation: hero-copy-rise auto linear both;
-        }
+    html[data-scroll-effects="on"] .pulse-packet {
+        animation: pulse-passage auto linear both;
+        animation-timeline: --pulse-passage;
+        animation-range: entry 0% exit 85%;
+    }
 
-        .hero-contact:not(:focus-within) {
-            animation: hero-profile-drift auto linear both;
-        }
+    html[data-scroll-effects="on"] .section:not(.about-section) {
+        position: relative;
+        isolation: isolate;
+        view-timeline-name: --section-scroll;
+    }
 
-        .hero-copy:not(:focus-within),
-        .hero-contact:not(:focus-within) {
-            animation-timeline: --hero-scroll;
-            animation-range: exit 0% exit 100%;
-        }
+    html[data-scroll-effects="on"] .section:not(.about-section)::after {
+        position: absolute;
+        inset: 0 clamp(1rem, 5vw, 5rem) auto;
+        height: 2px;
+        background: linear-gradient(90deg, #b83a4b, transparent 85%);
+        content: "";
+        pointer-events: none;
+        transform-origin: left center;
+        animation: section-rule-draw auto ease-out both;
+        animation-timeline: --section-scroll;
+        animation-range: entry 0% entry 58%;
+    }
 
-        .pulse-scene {
-            view-timeline-name: --pulse-passage;
-        }
+    html[data-scroll-effects="on"] :where(.section-heading, .research-layout > article,
+        .timeline-shell, .academic-list > li, .paper-card):not(:focus-within) {
+        animation: section-arrival auto ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 95%;
+    }
 
-        .pulse-beam::before {
-            animation: beam-drift auto linear both;
-        }
+    html[data-scroll-effects="on"] .current-research {
+        view-timeline-name: --research-scroll;
+    }
 
-        .pulse-packet {
-            animation: pulse-passage auto linear both;
-        }
+    html[data-scroll-effects="on"] .current-research::before {
+        animation: research-light auto ease-out both;
+        animation-timeline: --research-scroll;
+        animation-range: entry 10% cover 52%;
+    }
 
-        .pulse-beam::before,
-        .pulse-packet {
-            animation-timeline: --pulse-passage;
-            animation-range: entry 0% exit 85%;
-        }
+    @keyframes beam-drift {
+        from { translate: -0.45rem; }
+        to { translate: 0.45rem; }
+    }
 
-        .section {
-            position: relative;
-            isolation: isolate;
-            view-timeline-name: --section-scroll;
-        }
+    @keyframes pulse-passage {
+        from { translate: -2.35rem; }
+        to { translate: 2.35rem; }
+    }
 
-        .section::before,
-        .section::after {
-            position: absolute;
-            content: "";
-            pointer-events: none;
-        }
+    @keyframes section-rule-draw {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+    }
 
-        .section::before {
-            z-index: -1;
-            inset: 0 0 auto;
-            height: clamp(9rem, 24vw, 20rem);
-            background: radial-gradient(ellipse at 18% 0, rgb(var(--cardinal-rgb) / 0.12), transparent 68%);
-            animation: section-wash auto ease-out both;
-            animation-timeline: --section-scroll;
-            animation-range: entry 0% entry 65%;
-        }
+    @keyframes section-arrival {
+        from { translate: 0 clamp(1.2rem, 2.5vw, 2.2rem); }
+        to { translate: none; }
+    }
 
-        .section::after {
-            inset: 0 clamp(1rem, 5vw, 5rem) auto;
-            height: 2px;
-            background: linear-gradient(90deg, var(--cardinal), rgb(var(--cardinal-rgb) / 0.15) 70%, transparent);
-            transform-origin: left center;
-            animation: section-rule-draw auto ease-out both;
-            animation-timeline: --section-scroll;
-            animation-range: entry 0% entry 55%;
-        }
-
-        .section :where(.section-heading, .about-layout > div:first-child):not(:focus-within) {
-            --arrival-shift: clamp(1.4rem, 3vw, 2.65rem);
-        }
-
-        .section :where(.about-copy, .timeline-shell, .academic-list > li, .paper-card):not(:focus-within) {
-            --arrival-shift: clamp(0.9rem, 1.5vw, 1.35rem);
-        }
-
-        .section :where(.section-heading, .about-layout > div, .timeline-shell,
-                        .academic-list > li, .paper-card):not(:focus-within) {
-            animation: section-arrival auto ease-out both;
-            animation-timeline: view();
-            animation-range: entry 0% entry 95%;
-        }
-
-        .current-research {
-            view-timeline-name: --research-scroll;
-        }
-
-        .current-research::before {
-            animation: research-light auto ease-out both;
-            animation-timeline: --research-scroll;
-            animation-range: entry 10% cover 52%;
-        }
-
-        @keyframes hero-copy-rise {
-            from { translate: none; }
-            to { translate: 0 clamp(-1.45rem, -2vw, -0.55rem); }
-        }
-
-        @keyframes hero-profile-drift {
-            from { translate: none; }
-            to { translate: 0 clamp(1rem, 4vw, 3.25rem); }
-        }
-
-        @keyframes beam-drift {
-            from { translate: -0.45rem; }
-            to { translate: 0.45rem; }
-        }
-
-        @keyframes pulse-passage {
-            from { translate: -2.35rem; }
-            to { translate: 2.35rem; }
-        }
-
-        @keyframes section-wash {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes section-rule-draw {
-            from { transform: scaleX(0); }
-            to { transform: scaleX(1); }
-        }
-
-        @keyframes section-arrival {
-            from { translate: 0 var(--arrival-shift); }
-            to { translate: none; }
-        }
-
-        @keyframes research-light {
-            from { transform: scaleX(0.35); }
-            to { transform: scaleX(1); }
-        }
+    @keyframes research-light {
+        from { transform: scaleX(0.35); }
+        to { transform: scaleX(1); }
     }
 }
 
@@ -1642,6 +1798,10 @@ h3 {
 }
 
 @media (max-width: 1120px) {
+    .opening-stage {
+        --beamline-position: 87%;
+    }
+
     .research-grid,
     .papers-grid,
     .theme-grid {
@@ -1655,21 +1815,24 @@ h3 {
     }
 
     .site-header {
-        align-items: flex-start;
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        row-gap: 0.6rem;
+    }
+
+    .site-nav {
+        grid-area: 2 / 1 / 3 / -1;
+        margin-inline-start: 0;
+    }
+
+    .scroll-effects-toggle {
+        grid-area: 1 / 2;
+        justify-self: end;
     }
 
     .hero {
-        grid-template-columns: 1fr;
-        min-height: auto;
-    }
-
-    .hero::after {
-        top: 8rem;
-        right: -8rem;
-        bottom: auto;
-        width: 18rem;
-        height: 18rem;
+        min-height: calc(100svh - 6.5rem);
     }
 
     .hero-contact {
@@ -1678,7 +1841,8 @@ h3 {
     }
 
     .intro-band,
-    .about-layout {
+    .about-layout,
+    .research-layout {
         grid-template-columns: 1fr;
     }
 
@@ -1718,25 +1882,68 @@ h3 {
     }
 
     .hero {
-        padding-top: 2.2rem;
+        align-items: flex-end;
+        padding: 3.5rem 1.25rem 5.4rem;
     }
 
-    .hero-actions,
-    .hero-actions .button {
-        width: 100%;
+    .hero-copy h1 {
+        font-size: clamp(3.55rem, 14vw, 6.6rem);
+    }
+
+    .hero-copy > .eyebrow {
+        max-width: 30ch;
+        line-height: 1.5;
+    }
+
+    .opening-stage {
+        --beamline-position: 88%;
+    }
+
+    .opening-view {
+        transform-origin: 72% 45%;
+    }
+
+    .opening-plate {
+        top: 30%;
+    }
+
+    .opening-photo {
+        mask-image: linear-gradient(#000 73%, transparent);
+    }
+
+    .opening-stage::after {
+        background:
+            linear-gradient(0deg, rgb(23 11 17 / 0.96) 12%, rgb(23 11 17 / 0.78) 48%, rgb(23 11 17 / 0.14) 84%),
+            linear-gradient(90deg, rgb(23 11 17 / 0.42), transparent);
+    }
+
+    .opening-iris {
+        top: 43%;
+        right: -17%;
+        width: 71vw;
+    }
+
+    html[data-scroll-effects="on"] .opening-view {
+        transform: translate3d(calc(-10% * var(--opening-progress, 0)), calc(-4% * var(--opening-progress, 0)), 0)
+            scale(calc(1 + 0.61 * var(--opening-progress, 0)));
+    }
+
+    html[data-scroll-effects="on"] .hero-copy:not(:focus-within) {
+        translate: 0 calc(-1.35rem * var(--opening-progress, 0));
+    }
+
+    .opening-next {
+        right: auto;
+        left: 1.25rem;
+        bottom: 1.2rem;
+    }
+
+    html[data-scroll-effects="on"] .about-section::before {
+        transform: scaleX(calc(0.97 + 0.03 * var(--paper-progress, 1)));
     }
 
     .hero-contact-grid {
         grid-template-columns: 1fr;
-    }
-
-    .hero-snapshot {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-snapshot div {
-        min-height: auto;
-        padding: 0.75rem 0.85rem;
     }
 
     .timeline-shell {
@@ -1953,7 +2160,18 @@ h3 {
     margin-bottom: 0.36rem;
 }
 
+.cv-invited .cv-entries div {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.cv-invited .cv-entries div:last-child {
+    border-bottom: 0;
+}
+
 @media screen and (max-width: 540px) {
+    .cv-invited .cv-entries div,
     .cv-entries div {
         grid-template-columns: minmax(0, 1fr);
         margin-bottom: 0.55rem;
@@ -1961,12 +2179,25 @@ h3 {
 }
 
 @media print {
-    @page {
+    @page academic-cv {
         size: A4;
         margin: 16mm 17mm;
+
+        @bottom-left {
+            content: "Federico Vismarra";
+            color: #595350;
+            font: 8pt system-ui, sans-serif;
+        }
+
+        @bottom-right {
+            content: counter(page) " / " counter(pages);
+            color: #595350;
+            font: 8pt system-ui, sans-serif;
+        }
     }
 
     .cv-page {
+        page: academic-cv;
         background: white;
         font-size: 10pt;
         line-height: 1.4;
@@ -2005,6 +2236,15 @@ h3 {
 
     .cv-section li {
         break-inside: avoid;
+    }
+
+    .cv-invited {
+        break-before: page;
+    }
+
+    .cv-invited .cv-entries div {
+        grid-template-columns: 40pt minmax(0, 1fr);
+        padding: 5pt 0;
     }
 
     .cv-page-break {

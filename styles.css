@@ -561,12 +561,12 @@ h3 {
 }
 
 .current-research h2 {
-    max-width: 12ch;
     margin: 0 0 1.15rem;
     color: #fff8f4;
     font-family: "Instrument Serif", Georgia, serif;
-    font-size: clamp(3rem, 5.4vw, 5.5rem);
+    font-size: clamp(2.8rem, 4.7vw, 5rem);
     line-height: 0.94;
+    text-wrap: balance;
 }
 
 .current-research p {
@@ -1455,24 +1455,6 @@ h3 {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .research-film video {
-        display: none;
-    }
-
-    @supports (animation-timeline: view()) {
-        .research-film {
-            view-timeline-name: --film-arrival;
-        }
-
-        .film-impact {
-            animation: beam-exposure auto linear both;
-            animation-timeline: --film-arrival;
-            animation-range: entry 0% entry 100%;
-        }
-    }
-}
-
 @keyframes portrait-depth {
     from { translate: 0 0; }
     to { translate: 0 5.75rem; }
@@ -1486,11 +1468,6 @@ h3 {
 @keyframes pulse-passage {
     from { translate: -2.35rem; }
     to { translate: 2.35rem; }
-}
-
-@keyframes beam-exposure {
-    from { opacity: 0.62; }
-    to { opacity: 1; }
 }
 
 .site-footer {

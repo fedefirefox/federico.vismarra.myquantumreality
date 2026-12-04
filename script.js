@@ -423,51 +423,80 @@ function setupPublicationFilters() {
 }
 
 function setupResearchFilm() {
-    if (!("IntersectionObserver" in window)) {
-        return;
-    }
-
     const film = document.querySelector(".research-film");
     const video = film.querySelector("video");
-    const reduction = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const minimumVisible = 0.32;
-    let visible = false;
+    const header = document.querySelector(".site-header");
+    let frame = 0;
+    let playedThisVisit = false;
+    let animation = null;
 
     const hideVideo = () => film.classList.remove("is-playing");
+    const playImage = () => {
+        hideVideo();
+        if (playedThisVisit && !animation) {
+            // Some phones block even silent inline video in Low Power Mode.
+            animation = new Image();
+            animation.alt = "";
+            animation.src = film.dataset.animation;
+            film.append(animation);
+        }
+    };
     const syncPlayback = () => {
-        if (reduction.matches || !visible) {
-            video.pause();
-            hideVideo();
+        frame = 0;
+        const { top, bottom, height } = film.getBoundingClientRect();
+        const viewportHeight = window.innerHeight;
+        const headerBottom = header.getBoundingClientRect().bottom;
+        if (bottom <= headerBottom || top >= viewportHeight) {
+            if (playedThisVisit) {
+                playedThisVisit = false;
+                video.pause();
+                hideVideo();
+                animation?.remove();
+                animation = null;
+            }
             return;
         }
 
+        // Wait until the reader reaches the film, even on a tall viewport that already shows its top edge.
+        const readingAreaBottom = headerBottom + (viewportHeight - headerBottom) * 0.72;
+        const visibleInReadingArea = Math.min(bottom, readingAreaBottom) - Math.max(top, headerBottom);
+        const requiredVisible = Math.min(height, readingAreaBottom - headerBottom) / 2;
+        if (playedThisVisit || window.scrollY <= 0 || visibleInReadingArea < requiredVisible) {
+            return;
+        }
+
+        playedThisVisit = true;
         if (!video.hasAttribute("src")) {
             video.src = video.dataset.source;
         }
-        if (video.ended) {
+        if (video.currentTime > 0) {
             video.currentTime = 0;
         }
-        video.play().catch(() => {
-            if (video.paused) {
-                hideVideo();
+        video.play().catch((error) => {
+            if (error.name !== "AbortError" && video.paused) {
+                playImage();
             }
         });
     };
 
     video.addEventListener("playing", () => {
-        if (visible && !reduction.matches) {
+        if (playedThisVisit) {
             film.classList.add("is-playing");
         }
     });
+    video.addEventListener("pause", hideVideo);
     video.addEventListener("ended", hideVideo);
-    video.addEventListener("error", hideVideo);
+    video.addEventListener("error", playImage);
 
-    const observer = new IntersectionObserver(([entry]) => {
-        visible = entry.intersectionRatio >= minimumVisible;
-        syncPlayback();
-    }, { threshold: minimumVisible });
-    observer.observe(film);
-    reduction.addEventListener("change", syncPlayback);
+    const schedulePlaybackCheck = () => {
+        if (!frame) {
+            frame = requestAnimationFrame(syncPlayback);
+        }
+    };
+    window.addEventListener("scroll", schedulePlaybackCheck, { passive: true });
+    window.addEventListener("resize", schedulePlaybackCheck);
+    window.addEventListener("pageshow", schedulePlaybackCheck);
+    schedulePlaybackCheck();
 }
 
 function setupNavigationState() {

@@ -190,7 +190,7 @@ a {
 
 .pulse-scene {
     position: relative;
-    min-height: clamp(10rem, 17vw, 13.5rem);
+    min-height: clamp(7.5rem, 13vw, 11rem);
     overflow: hidden;
     margin: clamp(-2.5rem, -3vw, -1rem) clamp(1rem, 5vw, 5rem) 0;
     border: 1px solid #613335;
@@ -198,24 +198,9 @@ a {
     background: linear-gradient(110deg, #291a1a, #4b171c 58%, #27191b);
 }
 
-.pulse-caption {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    gap: 0.14rem;
-    padding: clamp(0.75rem, 2vw, 1.3rem);
-    color: #fff7f3;
-    line-height: 1.28;
-}
-
-.pulse-caption span {
-    color: #f2d8d5;
-    font-size: 0.83rem;
-}
-
 .pulse-beam {
     position: absolute;
-    inset: 3rem 0 0;
+    inset: 0;
     pointer-events: none;
 }
 

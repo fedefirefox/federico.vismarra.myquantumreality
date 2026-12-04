@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderPapers("all");
     setupFilters();
     setupPublicationFilters();
-    setupResearchFilm();
+    setupScrollStory();
     setupNavigationState();
 });
 
@@ -422,81 +422,75 @@ function setupPublicationFilters() {
     controls.addEventListener("change", filterPublications);
 }
 
-function setupResearchFilm() {
-    const film = document.querySelector(".research-film");
-    const video = film.querySelector("video");
+function setupScrollStory() {
     const header = document.querySelector(".site-header");
-    let frame = 0;
-    let playedThisVisit = false;
-    let animation = null;
+    const hero = document.querySelector(".hero");
+    const chapters = [...document.querySelectorAll(".story-chapter")];
+    const timeline = document.querySelector(".timeline");
+    const timelineAxis = timeline.querySelector(".timeline-axis");
+    const milestones = [...timeline.querySelectorAll(".timeline-item")];
+    const markers = milestones.map((milestone) => milestone.querySelector(".timeline-dot"));
+    const film = document.querySelector(".research-film");
+    const frames = film.querySelector(".film-frames");
+    const frameSheet = frames.querySelector("img");
+    const tilesPerRow = 6;
+    const frameCount = 36;
+    const clamp = (value) => Math.max(0, Math.min(1, value));
+    let pendingFrame = 0;
+    let lastFrame = -1;
 
-    const hideVideo = () => film.classList.remove("is-playing");
-    const playImage = () => {
-        hideVideo();
-        if (playedThisVisit && !animation) {
-            // Some phones block even silent inline video in Low Power Mode.
-            animation = new Image();
-            animation.alt = "";
-            animation.src = film.dataset.animation;
-            film.append(animation);
-        }
-    };
-    const syncPlayback = () => {
-        frame = 0;
-        const { top, bottom, height } = film.getBoundingClientRect();
-        const viewportHeight = window.innerHeight;
+    const render = () => {
+        pendingFrame = 0;
+
         const headerBottom = header.getBoundingClientRect().bottom;
-        if (bottom <= headerBottom || top >= viewportHeight) {
-            if (playedThisVisit) {
-                playedThisVisit = false;
-                video.pause();
-                hideVideo();
-                animation?.remove();
-                animation = null;
-            }
-            return;
-        }
-
-        // Wait until the reader reaches the film, even on a tall viewport that already shows its top edge.
-        const readingAreaBottom = headerBottom + (viewportHeight - headerBottom) * 0.72;
-        const visibleInReadingArea = Math.min(bottom, readingAreaBottom) - Math.max(top, headerBottom);
-        const requiredVisible = Math.min(height, readingAreaBottom - headerBottom) / 2;
-        if (playedThisVisit || window.scrollY <= 0 || visibleInReadingArea < requiredVisible) {
-            return;
-        }
-
-        playedThisVisit = true;
-        if (!video.hasAttribute("src")) {
-            video.src = video.dataset.source;
-        }
-        if (video.currentTime > 0) {
-            video.currentTime = 0;
-        }
-        video.play().catch((error) => {
-            if (error.name !== "AbortError" && video.paused) {
-                playImage();
-            }
+        const viewHeight = Math.max(1, window.innerHeight - headerBottom);
+        const heroBounds = hero.getBoundingClientRect();
+        const axisBounds = timelineAxis.getBoundingClientRect();
+        const filmBounds = film.getBoundingClientRect();
+        const readingLine = headerBottom + viewHeight * 0.55;
+        const arrivals = chapters.map((chapter) =>
+            clamp((headerBottom + viewHeight * 0.94 - chapter.getBoundingClientRect().top) / (viewHeight * 0.56))
+        );
+        const nextMilestone = markers.findIndex((marker) => {
+            const { top, height } = marker.getBoundingClientRect();
+            return top + height / 2 > readingLine;
         });
+        const currentMilestone = nextMilestone === -1 ? milestones.length - 1 : nextMilestone - 1;
+
+        hero.style.setProperty("--opening-travel", clamp((headerBottom - heroBounds.top) / heroBounds.height));
+        timeline.style.setProperty("--career-travel", clamp((readingLine - axisBounds.top) / axisBounds.height));
+        chapters.forEach((chapter, index) => chapter.style.setProperty("--chapter-arrival", arrivals[index]));
+        milestones.forEach((milestone, index) => milestone.classList.toggle("is-current-milestone", index === currentMilestone));
+
+        if (!frameSheet.complete || frameSheet.naturalWidth === 0) {
+            return;
+        }
+
+        const centre = (filmBounds.top + filmBounds.height / 2 - headerBottom) / viewHeight;
+        // Run the shot while the frame passes through the reading area. Returning retraces the same frames.
+        const progress = clamp((0.85 - centre) / 0.53);
+        const nextFrame = Math.round(progress * (frameCount - 1));
+        if (nextFrame !== lastFrame) {
+            const x = nextFrame % tilesPerRow;
+            const y = Math.floor(nextFrame / tilesPerRow);
+            frameSheet.style.transform = `translate3d(${-100 * x / tilesPerRow}%, ${-100 * y / tilesPerRow}%, 0)`;
+            frames.hidden = false;
+            lastFrame = nextFrame;
+        }
     };
 
-    video.addEventListener("playing", () => {
-        if (playedThisVisit) {
-            film.classList.add("is-playing");
-        }
-    });
-    video.addEventListener("pause", hideVideo);
-    video.addEventListener("ended", hideVideo);
-    video.addEventListener("error", playImage);
-
-    const schedulePlaybackCheck = () => {
-        if (!frame) {
-            frame = requestAnimationFrame(syncPlayback);
+    const schedule = () => {
+        if (!pendingFrame) {
+            pendingFrame = requestAnimationFrame(render);
         }
     };
-    window.addEventListener("scroll", schedulePlaybackCheck, { passive: true });
-    window.addEventListener("resize", schedulePlaybackCheck);
-    window.addEventListener("pageshow", schedulePlaybackCheck);
-    schedulePlaybackCheck();
+
+    frameSheet.addEventListener("load", schedule, { once: true });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("pageshow", schedule);
+    document.fonts?.ready.then(schedule);
+    schedule();
 }
 
 function setupNavigationState() {

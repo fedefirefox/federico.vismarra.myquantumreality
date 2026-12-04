@@ -90,7 +90,7 @@ const papersData = [
 ];
 
 const fallbackLatestPaper = {
-    label: "Latest Publication",
+    label: "Featured Publication",
     title: "Self-compressed waveform-stable light transients enabling water-window attosecond spectroscopy",
     journal: "Nature Photonics",
     year: "2026",
@@ -138,6 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setupCatPopover();
     renderPapers("all");
     setupFilters();
+    setupPublicationFilters();
     setupNavigationState();
 });
 
@@ -160,14 +161,14 @@ function renderLatestPaper(paper) {
     }
 
     latestPaper.innerHTML = `
-        <p class="eyebrow">${escapeHtml(paper.label || "Latest Publication")}</p>
+        <p class="eyebrow">${escapeHtml(paper.label || "Featured Publication")}</p>
         <h3>${escapeHtml(paper.title)}</h3>
         <div class="latest-paper-meta">
             <span>${escapeHtml(paper.journal)}</span>
             <span>${escapeHtml(paper.year)}</span>
         </div>
         <p>${escapeHtml(paper.summary)}</p>
-        <a class="latest-paper-link" href="${escapeAttribute(paper.url)}" target="_blank" rel="noopener">Read latest paper</a>
+        <a class="latest-paper-link" href="${escapeAttribute(paper.url)}" target="_blank" rel="noopener">Read the paper</a>
     `;
 }
 
@@ -225,7 +226,7 @@ function setupAreaSlider() {
     }
 
     track.innerHTML = coreAreas.map((area, index) => `
-        <article class="area-card" data-area-slide="${index}" aria-hidden="${index === 0 ? "false" : "true"}">
+        <article class="area-card" id="area-panel-${index}" data-area-slide="${index}" role="tabpanel" aria-labelledby="area-tab-${index}" aria-hidden="${index === 0 ? "false" : "true"}">
             <div class="area-card-topline">
                 <span class="area-card-index">${String(index + 1).padStart(2, "0")} / ${String(coreAreas.length).padStart(2, "0")}</span>
                 <span class="area-kicker">${escapeHtml(area.kicker)}</span>
@@ -253,11 +254,13 @@ function setupAreaSlider() {
         tabs.forEach((tab, tabIndex) => {
             const isActive = tabIndex === normalizedIndex;
             tab.classList.toggle("active", isActive);
+            tab.tabIndex = isActive ? 0 : -1;
             tab.setAttribute("aria-selected", String(isActive));
         });
 
         dots.forEach((dot, dotIndex) => {
             dot.classList.toggle("active", dotIndex === normalizedIndex);
+            dot.setAttribute("aria-pressed", String(dotIndex === normalizedIndex));
         });
 
         slides.forEach((slide, slideIndex) => {
@@ -280,8 +283,24 @@ function setupAreaSlider() {
 
     const goPrevious = () => renderArea(Number(slider.dataset.active || 0) - 1);
 
-    tabs.forEach((tab) => {
+    tabs.forEach((tab, index) => {
+        tab.id = `area-tab-${index}`;
+        tab.setAttribute("aria-controls", `area-panel-${index}`);
         tab.addEventListener("click", () => renderArea(Number(tab.dataset.areaIndex)));
+        tab.addEventListener("keydown", (event) => {
+            const targetIndex = {
+                ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+                ArrowRight: (index + 1) % tabs.length,
+                Home: 0,
+                End: tabs.length - 1
+            }[event.key];
+
+            if (targetIndex !== undefined) {
+                event.preventDefault();
+                renderArea(targetIndex);
+                tabs[targetIndex].focus();
+            }
+        });
     });
 
     navButtons.forEach((button) => {
@@ -318,19 +337,19 @@ function setupCatPopover() {
 
     const closeButtons = popover.querySelectorAll(".cat-close, .cat-collapse");
     closeButtons.forEach((button) => {
-        button.addEventListener("click", closeCatPopover);
+        button.addEventListener("click", () => popover.close());
     });
 
     popover.addEventListener("click", (event) => {
         if (event.target === popover) {
-            closeCatPopover();
+            popover.close();
         }
     });
 
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && popover.classList.contains("open")) {
-            closeCatPopover();
-        }
+    popover.addEventListener("close", () => {
+        const callback = catPopoverCallback;
+        catPopoverCallback = null;
+        callback?.();
     });
 }
 
@@ -344,25 +363,11 @@ function showCatPopover(afterClose) {
     }
 
     catPopoverCallback = typeof afterClose === "function" ? afterClose : null;
-    popover.classList.add("open");
-    popover.setAttribute("aria-hidden", "false");
-    popover.querySelector(".cat-collapse")?.focus();
-}
-
-function closeCatPopover() {
-    const popover = document.getElementById("catPopover");
-    if (!popover) {
-        return;
+    const image = popover.querySelector("img[data-src]");
+    if (image && !image.hasAttribute("src")) {
+        image.src = image.dataset.src;
     }
-
-    popover.classList.remove("open");
-    popover.setAttribute("aria-hidden", "true");
-
-    const callback = catPopoverCallback;
-    catPopoverCallback = null;
-    if (callback) {
-        callback();
-    }
+    popover.showModal();
 }
 
 function renderHighlightedDescription(description, highlight) {
@@ -380,29 +385,64 @@ function setupFilters() {
     const buttons = document.querySelectorAll(".filter-button");
 
     buttons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.classList.contains("active")));
         button.addEventListener("click", () => {
-            buttons.forEach((item) => item.classList.remove("active"));
-            button.classList.add("active");
+            buttons.forEach((item) => {
+                item.classList.toggle("active", item === button);
+                item.setAttribute("aria-pressed", String(item === button));
+            });
             renderPapers(button.dataset.filter);
         });
     });
 }
 
+function setupPublicationFilters() {
+    const controls = document.getElementById("publication-controls");
+    const topic = document.getElementById("publication-topic");
+    const year = document.getElementById("publication-year");
+    const status = document.getElementById("publication-status");
+    const entries = [...document.querySelectorAll("#publication-list > li")];
+
+    const filterPublications = () => {
+        let visible = 0;
+        entries.forEach((entry) => {
+            const matchesTopic = !topic.value || entry.dataset.topics.split(" ").includes(topic.value);
+            const matchesYear = !year.value || entry.dataset.year === year.value;
+            entry.hidden = !(matchesTopic && matchesYear);
+            visible += Number(!entry.hidden);
+        });
+        status.textContent = visible
+            ? `${visible} of ${entries.length} papers`
+            : "No papers match these filters.";
+    };
+
+    filterPublications();
+    controls.hidden = false;
+    controls.addEventListener("change", filterPublications);
+}
+
 function setupNavigationState() {
     const links = document.querySelectorAll(".site-nav a");
-    const sections = [...document.querySelectorAll("main section[id]")];
+    const header = document.querySelector(".site-header");
+    const sections = [...document.querySelectorAll("main section[id]")]
+        .filter((section) => section.id === "home" || [...links].some((link) => link.hash === `#${section.id}`));
 
     const updateActiveLink = () => {
         const activeSection = sections
-            .filter((section) => section.getBoundingClientRect().top <= 140)
+            .filter((section) => section.getBoundingClientRect().top <= header.offsetHeight + 65)
             .pop();
 
         links.forEach((link) => {
             const isActive = activeSection && link.getAttribute("href") === `#${activeSection.id}`;
-            link.toggleAttribute("aria-current", Boolean(isActive));
+            if (isActive) {
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.removeAttribute("aria-current");
+            }
         });
     };
 
     updateActiveLink();
     window.addEventListener("scroll", updateActiveLink, { passive: true });
+    window.addEventListener("resize", updateActiveLink);
 }

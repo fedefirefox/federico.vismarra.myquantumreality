@@ -25,7 +25,7 @@
     <meta name="twitter:image" content="https://fedefirefox.github.io/federico.vismarra.myquantumreality/assets/federico-vismarra-headshot-profile.jpg">
     <meta name="twitter:image:alt" content="Portrait of Federico Vismarra">
     <link rel="icon" href="assets/favicon.svg?v=cardinal" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261204-scroll">
+    <link rel="stylesheet" href="styles.css?v=20261204-aperture">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -113,130 +113,213 @@
         </a>
         <nav class="site-nav" aria-label="Primary navigation">
             <a href="#about">About</a>
-            <a href="#timeline">Timeline</a>
             <a href="#research">Research</a>
+            <a href="#timeline">Timeline</a>
             <a href="#awards">Awards</a>
             <a href="#notes">Notes</a>
             <a href="cv.html">CV</a>
         </nav>
+        <button id="scroll-effects-toggle" class="scroll-effects-toggle" type="button" hidden>Enable motion</button>
     </header>
 
     <main id="main-content">
-        <section id="home" class="hero">
-            <div class="hero-copy">
-                <p class="eyebrow">Attosecond physics · Soft X-ray science</p>
-                <h1>Federico Vismarra</h1>
-                <p class="hero-subtitle">Project Scientist · SLAC National Accelerator Laboratory, Stanford University</p>
-                <div class="affiliation-strip" aria-label="Current institutional affiliations">
-                    <a class="affiliation-badge slac-badge" href="https://www6.slac.stanford.edu/" target="_blank" rel="noopener" aria-label="Open SLAC National Accelerator Laboratory website">
-                        <img src="assets/institutions/slac.png" alt="SLAC logo">
-                    </a>
-                    <a class="affiliation-badge stanford-badge" href="https://www.stanford.edu/" target="_blank" rel="noopener" aria-label="Open Stanford University website">
-                        <img src="assets/institutions/stanford.webp" alt="Stanford University logo">
-                    </a>
-                </div>
-                <p class="hero-lede">Federico Vismarra studies electron motion in matter on attosecond timescales, using soft X-ray pulses, free-electron lasers, ultrafast optics, and strong-field light-matter interaction.</p>
-                <div class="hero-snapshot" aria-label="Research snapshot">
-                    <div>
-                        <span>Current focus</span>
-                        <strong>Attosecond science at LCLS</strong>
-                    </div>
-                    <div>
-                        <span>Methods</span>
-                        <strong>Soft X-rays, FELs, ultrafast lasers</strong>
+        <div class="opening">
+            <div class="opening-stage" aria-hidden="true">
+                <div class="opening-view">
+                    <div class="opening-plate">
+                        <img class="opening-photo" src="assets/beamline-opening.webp" width="1586" height="992" alt="" fetchpriority="high" decoding="async">
                     </div>
                 </div>
-                <div class="hero-actions">
-                    <a class="button primary" href="#research">Explore research <span aria-hidden="true">↓</span></a>
-                    <a class="button secondary" href="#notes">Course notes</a>
+                <div class="opening-view opening-overlay">
+                    <div class="opening-plate">
+                        <div class="opening-interaction">
+                            <img src="assets/xray-benzene.webp" width="2016" height="1152" alt="" decoding="async">
+                        </div>
+                    </div>
                 </div>
+                <div class="opening-iris"></div>
             </div>
-            <aside class="hero-contact" aria-label="Research profile and professional links">
-                <div class="profile-heading">
-                    <img src="assets/federico-vismarra-headshot-profile.jpg" alt="Portrait of Federico Vismarra">
-                    <div>
-                        <p class="eyebrow">Research profile</p>
-                        <h2>Profiles &amp; CV</h2>
+            <div class="opening-story">
+                <section id="home" class="hero" aria-labelledby="home-title">
+                    <div class="hero-copy">
+                        <p class="eyebrow">Attosecond physics · Soft X-ray science</p>
+                        <h1 id="home-title">Federico<br>Vismarra</h1>
+                        <p class="hero-subtitle">Project Scientist · SLAC National Accelerator Laboratory, Stanford University</p>
+                        <p class="hero-lede">I use attosecond light to study how electrons move in atoms, molecules, and materials.</p>
+                        <div class="hero-actions">
+                            <a class="button primary" href="#research">Explore research <span aria-hidden="true">↘</span></a>
+                            <a class="button secondary" href="cv.html">View CV</a>
+                        </div>
                     </div>
-                </div>
-                <div class="hero-contact-grid">
-                    <a href="https://scholar.google.com/citations?user=dOk0jQgAAAAJ&hl=en" target="_blank" rel="noopener">
-                        <span class="link-label">
-                            <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 3 2 9l10 6 10-6-10-6Z"></path>
-                                <path d="M6 12.5V16c1.8 1.8 3.8 2.7 6 2.7s4.2-.9 6-2.7v-3.5l-6 3.6-6-3.6Z"></path>
-                            </svg>
-                            Google Scholar
-                        </span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/federico-vismarra-810713168" target="_blank" rel="noopener">
-                        <span class="link-label">
-                            <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M5.2 8.6h3.3v10.2H5.2V8.6Zm1.7-4.9a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Zm4.1 4.9h3.2V10c.5-.8 1.5-1.7 3.1-1.7 3.3 0 3.9 2.2 3.9 5v5.5h-3.3v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6v5H11V8.6Z"></path>
-                            </svg>
-                            LinkedIn
-                        </span>
-                    </a>
-                    <a href="https://github.com/fedefirefox" target="_blank" rel="noopener">
-                        <span class="link-label">
-                            <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 2.5a9.7 9.7 0 0 0-3.1 18.9c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.7-1.4-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1.1-2.7-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.6 9.6 0 0 1 5.1 0c1.9-1.4 2.8-1.1 2.8-1.1.6 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.6 4.9.4.3.8 1 .8 2v2.5c0 .3.2.6.8.5A9.7 9.7 0 0 0 12 2.5Z"></path>
-                            </svg>
-                            GitHub
-                        </span>
-                    </a>
-                    <a href="cv.pdf" download="Federico-Vismarra-CV.pdf">
-                        <span class="link-label">
-                            <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M6 3.5h8.2L18 7.3v13.2H6v-17Zm7.4 1.8V8h2.7l-2.7-2.7ZM8.4 11h7.2v1.4H8.4V11Zm0 3h7.2v1.4H8.4V14Zm0 3h4.8v1.4H8.4V17Z"></path>
-                            </svg>
-                            CV (PDF)
-                        </span>
-                    </a>
+                    <a class="opening-next" href="#about"><span aria-hidden="true">↓</span> Scroll to explore</a>
+                </section>
+                <div class="opening-approach" aria-hidden="true"></div>
+                <section id="about" class="section about-section" aria-labelledby="about-title">
+                    <div class="about-layout">
+                        <div class="about-copy">
+                            <p class="eyebrow">About</p>
+                            <h2 id="about-title">Light catching electrons in motion.</h2>
+                            <p>At SLAC’s Linac Coherent Light Source, Federico uses ultrafast laser methods and soft X-ray free-electron lasers to study electronic motion in matter.</p>
+                            <p>Before SLAC, he worked at ETH Zürich and Politecnico di Milano, where he completed a PhD in Physics on attosecond pulse generation for spectroscopy of optoelectronic molecular systems.</p>
+                        </div>
+                        <aside class="hero-contact" aria-label="Research profile and professional links">
+                            <div class="profile-heading">
+                                <img src="assets/federico-vismarra-headshot-profile.jpg" alt="Portrait of Federico Vismarra">
+                                <div>
+                                    <p class="eyebrow">Research profile</p>
+                                    <h2>Profiles &amp; CV</h2>
+                                </div>
+                            </div>
+                            <div class="affiliation-strip" aria-label="Current institutional affiliations">
+                                <a class="affiliation-badge slac-badge" href="https://www6.slac.stanford.edu/" target="_blank" rel="noopener" aria-label="Open SLAC National Accelerator Laboratory website">
+                                    <img src="assets/institutions/slac.png" alt="SLAC logo">
+                                </a>
+                                <a class="affiliation-badge stanford-badge" href="https://www.stanford.edu/" target="_blank" rel="noopener" aria-label="Open Stanford University website">
+                                    <img src="assets/institutions/stanford.webp" alt="Stanford University logo">
+                                </a>
+                            </div>
+                            <div class="hero-contact-grid">
+                                <a href="https://scholar.google.com/citations?user=dOk0jQgAAAAJ&hl=en" target="_blank" rel="noopener">
+                                    <span class="link-label">
+                                        <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M12 3 2 9l10 6 10-6-10-6Z"></path>
+                                            <path d="M6 12.5V16c1.8 1.8 3.8 2.7 6 2.7s4.2-.9 6-2.7v-3.5l-6 3.6-6-3.6Z"></path>
+                                        </svg>
+                                        Google Scholar
+                                    </span>
+                                </a>
+                                <a href="https://www.linkedin.com/in/federico-vismarra-810713168" target="_blank" rel="noopener">
+                                    <span class="link-label">
+                                        <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M5.2 8.6h3.3v10.2H5.2V8.6Zm1.7-4.9a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Zm4.1 4.9h3.2V10c.5-.8 1.5-1.7 3.1-1.7 3.3 0 3.9 2.2 3.9 5v5.5h-3.3v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6v5H11V8.6Z"></path>
+                                        </svg>
+                                        LinkedIn
+                                    </span>
+                                </a>
+                                <a href="https://github.com/fedefirefox" target="_blank" rel="noopener">
+                                    <span class="link-label">
+                                        <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M12 2.5a9.7 9.7 0 0 0-3.1 18.9c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.7-1.4-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1.1-2.7-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.6 9.6 0 0 1 5.1 0c1.9-1.4 2.8-1.1 2.8-1.1.6 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.6 4.9.4.3.8 1 .8 2v2.5c0 .3.2.6.8.5A9.7 9.7 0 0 0 12 2.5Z"></path>
+                                        </svg>
+                                        GitHub
+                                    </span>
+                                </a>
+                                <a href="cv.pdf" download="Federico-Vismarra-CV.pdf">
+                                    <span class="link-label">
+                                        <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M6 3.5h8.2L18 7.3v13.2H6v-17Zm7.4 1.8V8h2.7l-2.7-2.7ZM8.4 11h7.2v1.4H8.4V11Zm0 3h7.2v1.4H8.4V14Zm0 3h4.8v1.4H8.4V17Z"></path>
+                                        </svg>
+                                        CV (PDF)
+                                    </span>
+                                </a>
+                            </div>
+                            <figure class="pulse-scene">
+                                <div class="pulse-beam">
+                                    <img class="pulse-packet" src="assets/soft-xray-pulse.svg" width="560" height="104"
+                                         alt="Illustrative electric field of an attosecond soft X-ray pulse inside a Gaussian envelope.">
+                                </div>
+                            </figure>
+                        </aside>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <section id="research" class="section research-section" aria-labelledby="research-title">
+            <div class="research-layout">
+                <div class="current-research">
+                    <p class="eyebrow">Current Research</p>
+                    <h2 id="research-title">Attosecond science at LCLS</h2>
+                    <p>In a pump–probe experiment, one pulse starts the dynamics and a second samples the system at a controlled delay. At LCLS, soft X-ray pulses let Federico probe electronic motion on its natural timescale.</p>
+                    <a href="#publications">Explore selected papers <span aria-hidden="true">↘</span></a>
                 </div>
                 <article class="latest-paper" id="latestPaper" aria-live="polite"></article>
-                <figure class="pulse-scene">
-                    <div class="pulse-beam">
-                        <img class="pulse-packet" src="assets/soft-xray-pulse.svg" width="560" height="104"
-                             alt="Illustrative electric field of an attosecond soft X-ray pulse inside a Gaussian envelope.">
+            </div>
+            <div class="area-slider" data-active="0">
+                <div class="area-slider-header">
+                    <p class="eyebrow">Core Areas</p>
+                    <div class="area-controls" aria-label="Browse core areas">
+                        <button type="button" class="area-nav" data-area-direction="-1" aria-label="Previous core area">Prev</button>
+                        <button type="button" class="area-nav" data-area-direction="1" aria-label="Next core area">Next</button>
                     </div>
-                </figure>
-            </aside>
+                </div>
+                <div class="area-tabs" role="tablist" aria-label="Core research areas">
+                    <button type="button" class="area-tab active" data-area-index="0" role="tab" aria-selected="true">Attosecond</button>
+                    <button type="button" class="area-tab" data-area-index="1" role="tab" aria-selected="false">Soft X-ray</button>
+                    <button type="button" class="area-tab" data-area-index="2" role="tab" aria-selected="false">Lasers</button>
+                    <button type="button" class="area-tab" data-area-index="3" role="tab" aria-selected="false">Light-matter</button>
+                </div>
+                <div class="area-progress" aria-hidden="true">
+                    <span class="area-progress-bar"></span>
+                </div>
+                <div class="area-viewport">
+                    <div class="area-track" id="areaTrack" aria-live="polite"></div>
+                </div>
+                <div class="area-dots" aria-label="Core area slide status"></div>
+            </div>
         </section>
 
-        <section id="about" class="section about-section">
-            <div class="about-layout">
-                <div>
-                    <p class="eyebrow">About</p>
-                    <h2>Light catching electrons in motion.</h2>
-                </div>
-                <div class="about-copy">
-                    <p>Federico Vismarra is a scientist and physics engineer working in attosecond physics, soft X-ray science, and laser technology. His research focuses on electronic motion in atoms, molecules, and materials at ultrashort timescales.</p>
-                    <p>He is currently at SLAC National Accelerator Laboratory, Stanford University, working with ultrafast laser methods and free-electron laser experiments. Before SLAC, Federico worked at ETH Zurich and Politecnico di Milano, where he completed a PhD in Physics on attosecond pulse generation for spectroscopy of optoelectronic molecular systems.</p>
-                    <div class="area-slider" data-active="0">
-                        <div class="area-slider-header">
-                            <p class="eyebrow">Core Areas</p>
-                            <div class="area-controls" aria-label="Browse core areas">
-                                <button type="button" class="area-nav" data-area-direction="-1" aria-label="Previous core area">Prev</button>
-                                <button type="button" class="area-nav" data-area-direction="1" aria-label="Next core area">Next</button>
-                            </div>
-                        </div>
-                        <div class="area-tabs" role="tablist" aria-label="Core research areas">
-                            <button type="button" class="area-tab active" data-area-index="0" role="tab" aria-selected="true">Attosecond</button>
-                            <button type="button" class="area-tab" data-area-index="1" role="tab" aria-selected="false">Soft X-ray</button>
-                            <button type="button" class="area-tab" data-area-index="2" role="tab" aria-selected="false">Lasers</button>
-                            <button type="button" class="area-tab" data-area-index="3" role="tab" aria-selected="false">Light-matter</button>
-                        </div>
-                        <div class="area-progress" aria-hidden="true">
-                            <span class="area-progress-bar"></span>
-                        </div>
-                        <div class="area-viewport">
-                            <div class="area-track" id="areaTrack" aria-live="polite"></div>
-                        </div>
-                        <div class="area-dots" aria-label="Core area slide status"></div>
-                    </div>
-                </div>
+        <section id="publications" class="section publications-section" aria-labelledby="publications-heading">
+            <div class="section-heading">
+                <h2 id="publications-heading">Selected publications</h2>
+                <p><a href="https://orcid.org/0000-0002-2348-2749">ORCID record</a> · <a href="https://scholar.google.com/citations?user=dOk0jQgAAAAJ&amp;hl=en">Google Scholar</a></p>
             </div>
+            <div class="publication-controls" id="publication-controls" hidden>
+                <label>Topic
+                    <select id="publication-topic" aria-controls="publication-list">
+                        <option value="">All topics</option>
+                        <option value="sources">Attosecond sources</option>
+                        <option value="spectroscopy">Ultrafast spectroscopy</option>
+                        <option value="dynamics">Electron dynamics</option>
+                    </select>
+                </label>
+                <label>Year
+                    <select id="publication-year" aria-controls="publication-list">
+                        <option value="">All years</option>
+                        <option>2026</option>
+                        <option>2025</option>
+                        <option>2024</option>
+                    </select>
+                </label>
+                <p id="publication-status" role="status"></p>
+            </div>
+            <ul class="academic-list" id="publication-list">
+                <li data-year="2026" data-topics="spectroscopy dynamics">
+                    <p class="academic-date">2026</p>
+                    <div><h3><a href="https://journals.aps.org/pra/abstract/10.1103/9jcm-8gd8">Rainbow retrieval of atomic time delays in attosecond streaking</a></h3>
+                    <p><cite>Physical Review A</cite> · Retrieval of photoionization delays across a broad range of electron energies.</p></div>
+                </li>
+                <li data-year="2026" data-topics="sources spectroscopy">
+                    <p class="academic-date">2026</p>
+                    <div><h3><a href="https://www.nature.com/articles/s41566-025-01802-1">Self-compressed waveform-stable light transients enabling water-window attosecond spectroscopy</a></h3>
+                    <p><cite>Nature Photonics</cite> · Sub-cycle light transients for soft X-ray generation and absorption spectroscopy.</p></div>
+                </li>
+                <li data-year="2025" data-topics="sources">
+                    <p class="academic-date">2025</p>
+                    <div><h3><a href="https://doi.org/10.1364/OPTICA.564265">Field-resolved measurements of soliton self-compressed single-cycle pulses and their application to water-window high-harmonic generation</a></h3>
+                    <p><cite>Optica</cite> · Field-resolved characterization of compressed driving pulses.</p></div>
+                </li>
+                <li data-year="2025" data-topics="spectroscopy dynamics">
+                    <p class="academic-date">2025</p>
+                    <div><h3><a href="https://journals.aps.org/prl/abstract/10.1103/73tl-w87y">Dynamic Interference of Chirped Photoelectrons</a></h3>
+                    <p><cite>Physical Review Letters</cite> · Control of interfering photoelectron emission pathways with a chirped laser field.</p></div>
+                </li>
+                <li data-year="2024" data-topics="spectroscopy dynamics">
+                    <p class="academic-date">2024</p>
+                    <div><h3><a href="https://www.nature.com/articles/s41557-024-01620-y">Few-femtosecond electron transfer dynamics in photoionized donor–π–acceptor molecules</a></h3>
+                    <p><cite>Nature Chemistry</cite> · The interplay of electronic and nuclear motion at the onset of molecular charge transfer.</p></div>
+                </li>
+                <li data-year="2024" data-topics="sources">
+                    <p class="academic-date">2024</p>
+                    <div><h3><a href="https://www.nature.com/articles/s41377-024-01564-5">Isolated attosecond pulse generation in a semi-infinite gas cell driven by time-gated phase matching</a></h3>
+                    <p><cite>Light: Science &amp; Applications</cite> · Generation of isolated attosecond pulses through time-gated phase matching.</p></div>
+                </li>
+                <li data-year="2024" data-topics="sources">
+                    <p class="academic-date">2024</p>
+                    <div><h3><a href="https://doi.org/10.34133/ultrafastscience.0054">Spatial Aberrations in High-Order Harmonic Generation</a></h3>
+                    <p><cite>Ultrafast Science</cite> · How aberrations in the driving beam affect high-harmonic wavefronts.</p></div>
+                </li>
+            </ul>
         </section>
 
         <section id="timeline" class="section timeline-section">
@@ -351,78 +434,6 @@
             </div>
         </section>
 
-        <section id="research" class="section research-section">
-            <div class="current-research">
-                <p class="eyebrow">Current Research</p>
-                <h2>Attosecond science at LCLS</h2>
-                <p>At SLAC's Linac Coherent Light Source, Federico uses soft X-ray free-electron lasers to probe electronic motion in matter. In a pump–probe experiment, one pulse starts the dynamics and a second samples the system at a controlled delay.</p>
-                <a href="#publications">Explore selected papers</a>
-            </div>
-        </section>
-
-        <section id="publications" class="section publications-section" aria-labelledby="publications-heading">
-            <div class="section-heading">
-                <h2 id="publications-heading">Selected publications</h2>
-                <p><a href="https://orcid.org/0000-0002-2348-2749">ORCID record</a> · <a href="https://scholar.google.com/citations?user=dOk0jQgAAAAJ&amp;hl=en">Google Scholar</a></p>
-            </div>
-            <div class="publication-controls" id="publication-controls" hidden>
-                <label>Topic
-                    <select id="publication-topic" aria-controls="publication-list">
-                        <option value="">All topics</option>
-                        <option value="sources">Attosecond sources</option>
-                        <option value="spectroscopy">Ultrafast spectroscopy</option>
-                        <option value="dynamics">Electron dynamics</option>
-                    </select>
-                </label>
-                <label>Year
-                    <select id="publication-year" aria-controls="publication-list">
-                        <option value="">All years</option>
-                        <option>2026</option>
-                        <option>2025</option>
-                        <option>2024</option>
-                    </select>
-                </label>
-                <p id="publication-status" role="status"></p>
-            </div>
-            <ul class="academic-list" id="publication-list">
-                <li data-year="2026" data-topics="spectroscopy dynamics">
-                    <p class="academic-date">2026</p>
-                    <div><h3><a href="https://journals.aps.org/pra/abstract/10.1103/9jcm-8gd8">Rainbow retrieval of atomic time delays in attosecond streaking</a></h3>
-                    <p><cite>Physical Review A</cite> · Retrieval of photoionization delays across a broad range of electron energies.</p></div>
-                </li>
-                <li data-year="2026" data-topics="sources spectroscopy">
-                    <p class="academic-date">2026</p>
-                    <div><h3><a href="https://www.nature.com/articles/s41566-025-01802-1">Self-compressed waveform-stable light transients enabling water-window attosecond spectroscopy</a></h3>
-                    <p><cite>Nature Photonics</cite> · Sub-cycle light transients for soft X-ray generation and absorption spectroscopy.</p></div>
-                </li>
-                <li data-year="2025" data-topics="sources">
-                    <p class="academic-date">2025</p>
-                    <div><h3><a href="https://doi.org/10.1364/OPTICA.564265">Field-resolved measurements of soliton self-compressed single-cycle pulses and their application to water-window high-harmonic generation</a></h3>
-                    <p><cite>Optica</cite> · Field-resolved characterization of compressed driving pulses.</p></div>
-                </li>
-                <li data-year="2025" data-topics="spectroscopy dynamics">
-                    <p class="academic-date">2025</p>
-                    <div><h3><a href="https://journals.aps.org/prl/abstract/10.1103/73tl-w87y">Dynamic Interference of Chirped Photoelectrons</a></h3>
-                    <p><cite>Physical Review Letters</cite> · Control of interfering photoelectron emission pathways with a chirped laser field.</p></div>
-                </li>
-                <li data-year="2024" data-topics="spectroscopy dynamics">
-                    <p class="academic-date">2024</p>
-                    <div><h3><a href="https://www.nature.com/articles/s41557-024-01620-y">Few-femtosecond electron transfer dynamics in photoionized donor–π–acceptor molecules</a></h3>
-                    <p><cite>Nature Chemistry</cite> · The interplay of electronic and nuclear motion at the onset of molecular charge transfer.</p></div>
-                </li>
-                <li data-year="2024" data-topics="sources">
-                    <p class="academic-date">2024</p>
-                    <div><h3><a href="https://www.nature.com/articles/s41377-024-01564-5">Isolated attosecond pulse generation in a semi-infinite gas cell driven by time-gated phase matching</a></h3>
-                    <p><cite>Light: Science &amp; Applications</cite> · Generation of isolated attosecond pulses through time-gated phase matching.</p></div>
-                </li>
-                <li data-year="2024" data-topics="sources">
-                    <p class="academic-date">2024</p>
-                    <div><h3><a href="https://doi.org/10.34133/ultrafastscience.0054">Spatial Aberrations in High-Order Harmonic Generation</a></h3>
-                    <p><cite>Ultrafast Science</cite> · How aberrations in the driving beam affect high-harmonic wavefronts.</p></div>
-                </li>
-            </ul>
-        </section>
-
         <section id="awards" class="section awards-section" aria-labelledby="awards-heading">
             <div class="section-heading">
                 <h2 id="awards-heading">Awards &amp; Prizes</h2>
@@ -493,7 +504,7 @@
         <a href="#home">Back to top</a>
     </footer>
 
-    <script src="script.js?v=20261204"></script>
+    <script src="script.js?v=20261204-aperture"></script>
 </body>
 </html>
 

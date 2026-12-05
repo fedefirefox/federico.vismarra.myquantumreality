@@ -118,13 +118,8 @@ function renderLatestPaper(paper) {
 
     latestPaper.innerHTML = `
         <p class="eyebrow">${escapeHtml(paper.label || "Featured Publication")}</p>
-        <h3>${escapeHtml(paper.title)}</h3>
-        <div class="latest-paper-meta">
-            <span>${escapeHtml(paper.journal)}</span>
-            <span>${escapeHtml(paper.year)}</span>
-        </div>
-        <p>${escapeHtml(paper.summary)}</p>
-        <a class="latest-paper-link" href="${escapeAttribute(paper.url)}" target="_blank" rel="noopener">Read the paper</a>
+        <h3><a href="${escapeAttribute(paper.url)}" target="_blank" rel="noopener">${escapeHtml(paper.title)}</a></h3>
+        <p class="latest-paper-meta"><cite>${escapeHtml(paper.journal)}</cite> · ${escapeHtml(paper.year)}</p>
     `;
 }
 
@@ -213,6 +208,7 @@ function setupFilters() {
 }
 
 function setupPublicationFilters() {
+    const archive = document.getElementById("publications");
     const controls = document.getElementById("publication-controls");
     const topic = document.getElementById("publication-topic");
     const year = document.getElementById("publication-year");
@@ -235,12 +231,25 @@ function setupPublicationFilters() {
     filterPublications();
     controls.hidden = false;
     controls.addEventListener("change", filterPublications);
+
+    // Open before native fragment navigation positions the paper list.
+    for (const link of document.querySelectorAll('a[href="#publications"]')) {
+        link.addEventListener("click", event => {
+            if (!event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) archive.open = true;
+        });
+    }
+    const openLinkedArchive = () => {
+        if (location.hash === "#publications") archive.open = true;
+    };
+    window.addEventListener("hashchange", openLinkedArchive);
+    openLinkedArchive();
 }
 
 function setupScrollStory() {
     const header = document.querySelector(".site-header");
     const hero = document.querySelector(".hero");
     const research = document.querySelector(".research-run");
+    const publications = document.getElementById("publications");
     const panel = research.querySelector(".research-feature");
     const film = panel.querySelector(".research-film");
     const drawFilm = typeof setupBenzeneFilm === "function" ? setupBenzeneFilm(film) : () => {};
@@ -294,7 +303,11 @@ function setupScrollStory() {
         entries.forEach((el, i) => {
             set(el, "--entry", smooth(portion(viewport - entryTops[i], 0, available * .39)).toFixed(3));
         });
-        let active = researchTop <= readingLine ? "#research" : "#home";
+        let active = window.scrollY > 4 && researchTop <= readingLine ? "#research" : "#about";
+        if (publications.open) {
+            const archive = publications.getBoundingClientRect();
+            if (archive.top <= readingLine && archive.bottom > headerHeight) active = "#publications";
+        }
         chapters.forEach((section, i) => {
             if (chapterTops[i] < headerHeight + available * .23) active = "#" + section.id;
         });

@@ -25,7 +25,8 @@
     <meta name="twitter:image" content="https://fedefirefox.github.io/federico.vismarra.myquantumreality/assets/federico-vismarra-headshot-profile.jpg">
     <meta name="twitter:image:alt" content="Portrait of Federico Vismarra">
     <link rel="icon" href="assets/favicon.svg?v=cardinal" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261204-story">
+    <link rel="stylesheet" href="styles.css?v=20261204-edition">
+    <link rel="stylesheet" href="section-rows.css?v=20261204-edition">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -116,10 +117,13 @@
     </header>
 
     <main id="main-content">
-        <section id="home" class="hero" aria-labelledby="home-title">
+        <div class="opening-sequence" id="home">
+          <div class="opening-stage">
+          <section class="hero" aria-labelledby="home-title">
+           <div class="hero-inner">
             <div class="hero-copy">
                 <p class="eyebrow">Attosecond physics</p>
-                <h1 id="home-title">Federico <span>Vismarra</span></h1>
+                <h1 id="home-title"><span class="given-name">Federico</span> <span class="family-name">Vismarra</span></h1>
                 <p class="hero-lede">I use attosecond light to study how electrons move in atoms, molecules, and materials.</p>
                 <p class="hero-subtitle">Project Scientist at SLAC National Accelerator Laboratory, Stanford University</p>
                 <div class="hero-actions">
@@ -133,49 +137,34 @@
                          alt="Portrait of Federico Vismarra" fetchpriority="high" decoding="async">
                 </div>
             </figure>
-        </section>
-
-        <section id="research" class="research-section story-chapter" aria-labelledby="research-title">
-            <div class="research-feature">
+           </div>
+          </section>
+          <section id="research" class="research-feature" aria-labelledby="research-title">
                 <div class="research-feature-inner">
                     <div class="current-research">
-                        <h2 id="research-title">Attosecond Science and Ultrafast Physics at SLAC</h2>
+                        <h2 id="research-title" tabindex="-1">Attosecond Science and Ultrafast Physics at SLAC</h2>
                         <p>In a pump–probe experiment, one pulse starts the dynamics and a second samples the system at a controlled delay. At LCLS, soft X-ray pulses let Federico probe electronic motion on its natural timescale.</p>
                         <a href="#publications">Explore selected papers <span aria-hidden="true">↘</span></a>
                     </div>
-                    <figure class="research-film" role="img" aria-label="A soft X-ray pulse crosses a benzene ring in a Blender illustration of photoionization.">
-                        <img class="film-impact" src="assets/benzene-impact.webp" width="704" height="440" alt="" decoding="async">
-                        <div class="film-frames" aria-hidden="true" hidden>
-                            <img src="assets/benzene-scroll-frames.webp" width="2688" height="1680" alt="" decoding="async" fetchpriority="low">
-                        </div>
+                    <figure class="research-film" role="img" aria-label="Illustration of a soft X-ray pulse crossing benzene and a photoelectron leaving the ring.">
+                        <img class="film-impact" src="assets/benzene-interaction-poster.webp" width="960" height="600" alt="">
+                        <canvas class="film-sequence" width="960" height="600" aria-hidden="true" hidden></canvas>
                     </figure>
                 </div>
-            </div>
-            <div class="research-more section">
+          </section>
+          </div>
+          <div class="research-mark" aria-hidden="true"></div>
+        </div>
+        <section class="research-more section" aria-labelledby="core-heading">
                 <article class="latest-paper" id="latestPaper" aria-live="polite"></article>
-                <div class="area-slider" data-active="0">
-                    <div class="area-slider-header">
-                        <p class="eyebrow">Core Areas</p>
-                        <div class="area-controls" aria-label="Browse core areas">
-                            <button type="button" class="area-nav" data-area-direction="-1" aria-label="Previous core area">Prev</button>
-                            <button type="button" class="area-nav" data-area-direction="1" aria-label="Next core area">Next</button>
-                        </div>
-                    </div>
-                    <div class="area-tabs" role="tablist" aria-label="Core research areas">
-                        <button type="button" class="area-tab active" data-area-index="0" role="tab" aria-selected="true">Attosecond</button>
-                        <button type="button" class="area-tab" data-area-index="1" role="tab" aria-selected="false">Soft X-ray</button>
-                        <button type="button" class="area-tab" data-area-index="2" role="tab" aria-selected="false">Lasers</button>
-                        <button type="button" class="area-tab" data-area-index="3" role="tab" aria-selected="false">Light-matter</button>
-                    </div>
-                    <div class="area-progress" aria-hidden="true">
-                        <span class="area-progress-bar"></span>
-                    </div>
-                    <div class="area-viewport">
-                        <div class="area-track" id="areaTrack" aria-live="polite"></div>
-                    </div>
-                    <div class="area-dots" aria-label="Core area slide status"></div>
+                <div class="research-index">
+                    <h2 id="core-heading" class="eyebrow">Research areas</h2>
+                    <article><h3>Attosecond science</h3><p>Attosecond pulses and free-electron lasers let us follow electronic motion directly in time.</p></article>
+                    <article><h3>Soft X-ray and EUV physics</h3><p>High-harmonic generation, isolated attosecond pulses and transient absorption reveal electronic structure.</p></article>
+                    <article><h3>Laser technology</h3><p>Few-femtosecond sources, beamline design and optical diagnostics underpin these experiments.</p></article>
+                    <article><h3>Light–matter interaction</h3><p>Experiments and microscopic models probe how intense fields drive atoms, molecules and materials.</p></article>
+                    <button class="observe-cat" type="button" aria-label="Observe Schrödinger’s cat" title="Observe Schrödinger’s cat" hidden>ψ</button>
                 </div>
-            </div>
         </section>
 
         <section id="publications" class="section publications-section story-chapter" aria-labelledby="publications-heading">
@@ -501,7 +490,9 @@
         <a href="#home">Back to top</a>
     </footer>
 
-    <script src="script.js?v=20261204-story"></script>
+    <script src="benzene-film.js?v=20261204-edition"></script>
+    <script src="section-rows.js?v=20261204-edition"></script>
+    <script src="script.js?v=20261204-edition"></script>
 </body>
 </html>
 

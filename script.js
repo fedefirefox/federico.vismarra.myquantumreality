@@ -251,6 +251,7 @@ function setupScrollStory() {
     const nav = [...document.querySelectorAll(".site-nav a[href^='#']")];
     const selectors = ".research-index article, .timeline-item, .notes-section .paper-card";
     const paperGrid = document.getElementById("papersGrid");
+    const desktopLayout = window.matchMedia("(min-width: 901px)");
     let entries = [...document.querySelectorAll(selectors)];
     let scheduled = 0;
     let filmTravel = 0;
@@ -320,10 +321,13 @@ function setupScrollStory() {
         entries.forEach((el, i) => {
             set(el, "--entry", smooth(portion(viewport - entryTops[i], 0, available * .39)).toFixed(3));
         });
-        const stop = markerTops.slice(1).reduce((sum, y) =>
-            sum + smooth(portion(readingLine - y, -available * .14, available * .10)), 0);
+        const milestoneLine = desktopLayout.matches ? headerHeight + available * .35 : readingLine;
+        const stop = markerTops.slice(1).reduce((sum, y) => {
+            if (desktopLayout.matches) return sum + Number(y <= milestoneLine);
+            return sum + smooth(portion(milestoneLine - y, -available * .14, available * .10));
+        }, 0);
         set(career, "--career-stop", stop.toFixed(4));
-        set(timeline, "--career-travel", clamp((readingLine - axisRect.top) / Math.max(1, axisRect.height)).toFixed(4));
+        set(timeline, "--career-travel", clamp((milestoneLine - axisRect.top) / Math.max(1, axisRect.height)).toFixed(4));
         milestones.forEach((item, i) => item.classList.toggle("is-current-milestone", i === Math.round(stop)));
 
         let active = researchTop <= readingLine ? "#research" : "#home";
@@ -345,7 +349,8 @@ function setupScrollStory() {
         const available = Math.max(1, window.innerHeight - header.offsetHeight);
         // Only hold a panel that fits in full; large text and short screens read in ordinary flow.
         filmTravel = panel.offsetHeight + 12 < available ? Math.round(available * .58) : 0;
-        parkInset = Math.max(0, Math.min(available * .08, (available - panel.offsetHeight) / 2));
+        const centeredInset = Math.max(0, (available - panel.offsetHeight) / 2);
+        parkInset = desktopLayout.matches ? centeredInset : Math.min(available * .08, centeredInset);
         filmBottom = film.offsetParent.offsetTop + film.offsetTop + film.offsetHeight;
         research.style.setProperty("--film-inset-top", parkInset + "px");
         research.style.setProperty("--film-travel", filmTravel + "px");

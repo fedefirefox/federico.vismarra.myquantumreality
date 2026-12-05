@@ -25,7 +25,7 @@
     <meta name="twitter:image" content="https://fedefirefox.github.io/federico.vismarra.myquantumreality/assets/federico-vismarra-headshot-profile.jpg">
     <meta name="twitter:image:alt" content="Portrait of Federico Vismarra">
     <link rel="icon" href="assets/favicon.svg?v=cardinal" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261204-edition">
+    <link rel="stylesheet" href="styles.css?v=20261204-spreads">
     <link rel="stylesheet" href="section-rows.css?v=20261204-edition">
     <script type="application/ld+json">
     {
@@ -117,10 +117,8 @@
     </header>
 
     <main id="main-content">
-        <div class="opening-sequence" id="home">
-          <div class="opening-stage">
-          <section class="hero" aria-labelledby="home-title">
-           <div class="hero-inner">
+        <section class="hero" id="home" aria-labelledby="home-title">
+          <div class="hero-inner">
             <div class="hero-copy">
                 <p class="eyebrow">Attosecond physics</p>
                 <h1 id="home-title"><span class="given-name">Federico</span> <span class="family-name">Vismarra</span></h1>
@@ -137,12 +135,13 @@
                          alt="Portrait of Federico Vismarra" fetchpriority="high" decoding="async">
                 </div>
             </figure>
-           </div>
-          </section>
-          <section id="research" class="research-feature" aria-labelledby="research-title">
+          </div>
+        </section>
+        <section id="research" class="research-run" aria-labelledby="research-title">
+            <div class="research-feature">
                 <div class="research-feature-inner">
                     <div class="current-research">
-                        <h2 id="research-title" tabindex="-1">Attosecond Science and Ultrafast Physics at SLAC</h2>
+                        <h2 id="research-title">Attosecond Science and Ultrafast Physics <span>at SLAC</span></h2>
                         <p>In a pump–probe experiment, one pulse starts the dynamics and a second samples the system at a controlled delay. At LCLS, soft X-ray pulses let Federico probe electronic motion on its natural timescale.</p>
                         <a href="#publications">Explore selected papers <span aria-hidden="true">↘</span></a>
                     </div>
@@ -151,12 +150,16 @@
                         <canvas class="film-sequence" width="960" height="600" aria-hidden="true" hidden></canvas>
                     </figure>
                 </div>
-          </section>
-          </div>
-          <div class="research-mark" aria-hidden="true"></div>
-        </div>
+            </div>
+        </section>
         <section class="research-more section" aria-labelledby="core-heading">
-                <article class="latest-paper" id="latestPaper" aria-live="polite"></article>
+                <article class="latest-paper" id="latestPaper" aria-live="polite">
+                    <p class="eyebrow">Featured Publication</p>
+                    <h3>Self-compressed waveform-stable light transients enabling water-window attosecond spectroscopy</h3>
+                    <div class="latest-paper-meta"><span>Nature Photonics</span><span>2026</span></div>
+                    <p>A recent paper on water-window attosecond spectroscopy using self-compressed, waveform-stable light transients.</p>
+                    <a class="latest-paper-link" href="https://www.nature.com/articles/s41566-025-01802-1" target="_blank" rel="noopener">Read the paper</a>
+                </article>
                 <div class="research-index">
                     <h2 id="core-heading" class="eyebrow">Research areas</h2>
                     <article><h3>Attosecond science</h3><p>Attosecond pulses and free-electron lasers let us follow electronic motion directly in time.</p></article>
@@ -453,14 +456,25 @@
                     <p>These are not Federico's research papers. They are course-style notes and topic explainers he wrote while working through key ideas in optics, quantum physics, superconductivity, spintronics, and light-matter interaction.</p>
                 </div>
                 <div class="chapter-body">
-                    <div class="paper-controls" aria-label="Filter papers by topic">
+                    <div class="paper-controls" aria-label="Filter papers by topic" hidden>
                         <button class="filter-button active" type="button" data-filter="all">All</button>
                         <button class="filter-button" type="button" data-filter="optics">Optics</button>
                         <button class="filter-button" type="button" data-filter="quantum">Quantum</button>
                         <button class="filter-button" type="button" data-filter="experimental">Experimental</button>
                         <button class="filter-button" type="button" data-filter="math">Math</button>
                     </div>
-                    <div class="papers-grid" id="papersGrid" aria-live="polite"></div>
+                    <div class="papers-grid" id="papersGrid" aria-live="polite">
+                        <ul class="note-pdf-list">
+                            <li><a href="papers/theclassicaldipoleradiation.pdf">Classical Dipole Emission</a></li>
+                            <li><a href="papers/pulsepropagationinwaveplates.pdf">Propagation of Pulses in Waveplates</a></li>
+                            <li><a href="papers/bcsfinale-1.pdf">BCS Theory: An ab initio Discussion</a></li>
+                            <li><a href="papers/ygate.pdf">Y-Gate and Spintronics</a></li>
+                            <li><a href="papers/hil.pdf">Preview: High-Intensity Laser Book</a></li>
+                            <li><a href="papers/gasjetcharacterization.pdf">Gas Jet Characterization with Fringe Analysis</a></li>
+                            <li><a href="papers/on-light-matter-quantum-interaction.pdf">On Semiclassical Light-Matter Interaction</a></li>
+                            <li><a href="papers/i__imaginary_units.pdf">The Conundrum of sqrt(-1) = i</a></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
@@ -492,7 +506,7 @@
 
     <script src="benzene-film.js?v=20261204-edition"></script>
     <script src="section-rows.js?v=20261204-edition"></script>
-    <script src="script.js?v=20261204-edition"></script>
+    <script src="script.js?v=20261204-spreads"></script>
 </body>
 </html>
 

@@ -89,19 +89,7 @@ const papersData = [
     }
 ];
 
-const fallbackLatestPaper = {
-    label: "Featured Publication",
-    title: "Self-compressed waveform-stable light transients enabling water-window attosecond spectroscopy",
-    journal: "Nature Photonics",
-    year: "2026",
-    date: "Published online November 13, 2025",
-    url: "https://www.nature.com/articles/s41566-025-01802-1",
-    summary: "A recent paper on water-window attosecond spectroscopy using self-compressed, waveform-stable light transients.",
-    source: "Google Scholar profile, verified against publisher metadata"
-};
-
 document.addEventListener("DOMContentLoaded", () => {
-    renderLatestPaper(fallbackLatestPaper);
     loadLatestPaper();
     setupCatPopover();
     renderPapers("all");
@@ -220,6 +208,7 @@ function setupFilters() {
             renderPapers(button.dataset.filter);
         });
     });
+    document.querySelector(".paper-controls").hidden = false;
 }
 
 function setupPublicationFilters() {
@@ -249,14 +238,10 @@ function setupPublicationFilters() {
 
 function setupScrollStory() {
     const header = document.querySelector(".site-header");
-    const sequence = document.querySelector(".opening-sequence");
-    const portraitScene = sequence.querySelector(".hero");
-    const researchScene = sequence.querySelector(".research-feature");
-    const heroInner = portraitScene.querySelector(".hero-inner");
-    const researchInner = researchScene.querySelector(".research-feature-inner");
-    const stage = sequence.querySelector(".opening-stage");
-    const anchor = sequence.querySelector(".research-mark");
-    const film = researchScene.querySelector(".research-film");
+    const hero = document.querySelector(".hero");
+    const research = document.querySelector(".research-run");
+    const panel = research.querySelector(".research-feature");
+    const film = panel.querySelector(".research-film");
     const drawFilm = typeof setupBenzeneFilm === "function" ? setupBenzeneFilm(film) : () => {};
     const updateRows = typeof setupEditorialRows === "function" ? setupEditorialRows() : () => {};
     const timeline = document.querySelector(".timeline");
@@ -268,9 +253,9 @@ function setupScrollStory() {
     const paperGrid = document.getElementById("papersGrid");
     let entries = [...document.querySelectorAll(selectors)];
     let scheduled = 0;
-    let runway = 1;
-    let pinned = false;
-    let openingPhase = 0;
+    let filmTravel = 0;
+    let filmBottom = 0;
+    let parkInset = 0;
     const clamp = (n) => Math.max(0, Math.min(1, n));
     const smooth = (t) => t * t * (3 - 2 * t);
     const portion = (value, start, end) => clamp((value - start) / (end - start));
@@ -303,7 +288,8 @@ function setupScrollStory() {
         const headerHeight = header.offsetHeight;
         const viewport = window.innerHeight;
         const available = Math.max(1, viewport - headerHeight);
-        const trackTop = sequence.getBoundingClientRect().top;
+        const heroRect = hero.getBoundingClientRect();
+        const researchTop = research.getBoundingClientRect().top;
         const filmRect = film.getBoundingClientRect();
         const readingLine = headerHeight + available * .56;
         const chapterTops = chapters.map((section) => section.getBoundingClientRect().top);
@@ -311,23 +297,23 @@ function setupScrollStory() {
         const markerTops = milestones.map((item) => item.getBoundingClientRect().top + 24);
         const axisRect = axis.getBoundingClientRect();
         const scrollRange = Math.max(1, document.documentElement.scrollHeight - viewport);
-        openingPhase = pinned ? clamp((headerHeight - trackTop) / runway) : 0;
-        const turn = smooth(portion(openingPhase, 0, .47));
         const set = (el, name, value) => {
             if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
         };
         set(header, "--page-read", clamp(window.scrollY / scrollRange).toFixed(4));
-        set(sequence, "--turn", turn.toFixed(4));
-        if (pinned) {
-            // Three edges of one printed spread arrive at slightly different offsets.
-            for (const [key, start, end] of [["a", .075, .465], ["b", .035, .425], ["c", 0, .38]]) {
-                set(stage, "--cut-" + key, ((1 - smooth(portion(openingPhase, start, end))) * 100).toFixed(2) + "%");
-            }
-        }
-        researchScene.inert = pinned && openingPhase < .405;
-        portraitScene.inert = pinned && openingPhase >= .405;
+        set(hero, "--portrait-exit", clamp((headerHeight - heroRect.top) / heroRect.height).toFixed(3));
+        const arrival = smooth(portion(viewport - researchTop, 0, available * .72));
+        set(research, "--research-arrival", arrival.toFixed(3));
+
+        // The film starts as the whole image comes into view, then runs through its
+        // close-up while the reader scrolls within the research section itself.
         const filmCentre = (filmRect.top + filmRect.height / 2 - headerHeight) / available;
-        drawFilm(pinned ? portion(openingPhase, .46, .96) : clamp((.87 - filmCentre) / .56));
+        const startTop = viewport - filmBottom;
+        const parkTop = headerHeight + parkInset;
+        const filmProgress = filmTravel
+            ? clamp((startTop - researchTop) / (filmTravel + startTop - parkTop))
+            : clamp((.88 - filmCentre) / .58);
+        drawFilm(filmProgress);
         chapters.forEach((section, i) => {
             set(section, "--chapter-arrival", portion(viewport - chapterTops[i], 0, .54 * available).toFixed(3));
         });
@@ -340,8 +326,7 @@ function setupScrollStory() {
         set(timeline, "--career-travel", clamp((readingLine - axisRect.top) / Math.max(1, axisRect.height)).toFixed(4));
         milestones.forEach((item, i) => item.classList.toggle("is-current-milestone", i === Math.round(stop)));
 
-        let active = (pinned ? openingPhase > .405 : researchScene.getBoundingClientRect().top <= readingLine)
-            ? "#research" : "#home";
+        let active = researchTop <= readingLine ? "#research" : "#home";
         chapters.forEach((section, i) => {
             if (chapterTops[i] < headerHeight + available * .23 && section.id !== "publications") active = "#" + section.id;
         });
@@ -357,26 +342,19 @@ function setupScrollStory() {
     }
     function measure() {
         document.documentElement.style.setProperty("--mast-height", header.offsetHeight + "px");
-        const available = Math.max(1, Math.min(window.innerHeight - header.offsetHeight, anchor.offsetHeight));
-        // Content can grow taller than the screen with large type, zoom or landscape.
-        // Use the natural stacked layout in that case so every link stays reachable.
-        const tallest = Math.max(heroInner.offsetHeight, researchInner.offsetHeight);
-        pinned = available >= tallest + 4 && available >= 355;
-        runway = Math.round(available * 1.55);
-        sequence.style.setProperty("--runway", runway + "px");
-        sequence.toggleAttribute("data-pinned", pinned);
-        if (pinned) {
-            researchScene.removeAttribute("id");
-            anchor.id = "research";
-        } else {
-            anchor.removeAttribute("id");
-            researchScene.id = "research";
-        }
+        const available = Math.max(1, window.innerHeight - header.offsetHeight);
+        // Only hold a panel that fits in full; large text and short screens read in ordinary flow.
+        filmTravel = panel.offsetHeight + 12 < available ? Math.round(available * .58) : 0;
+        parkInset = Math.max(0, Math.min(available * .08, (available - panel.offsetHeight) / 2));
+        filmBottom = film.offsetParent.offsetTop + film.offsetTop + film.offsetHeight;
+        research.style.setProperty("--film-inset-top", parkInset + "px");
+        research.style.setProperty("--film-travel", filmTravel + "px");
+        research.toggleAttribute("data-hold", filmTravel > 0);
         schedule();
     }
 
     const sizeObserver = new ResizeObserver(measure);
-    [header, heroInner, researchInner].forEach((el) => sizeObserver.observe(el));
+    [header, panel].forEach((el) => sizeObserver.observe(el));
     new ResizeObserver(schedule).observe(document.querySelector("main"));
     new MutationObserver(() => {
         entries = [...document.querySelectorAll(selectors)];
@@ -388,26 +366,7 @@ function setupScrollStory() {
     document.addEventListener("toggle", schedule, true);
     document.addEventListener("change", schedule);
     measure();
-    // Browsers resolve a fragment at different points during initial layout and font loading.
-    const initialResearch = location.hash === "#research" && !window.scrollY;
-    function alignFragment() {
-        if (location.hash === "#research") document.getElementById("research").scrollIntoView({ behavior: "instant" });
-    }
-    if (location.hash === "#research") alignFragment();
-    // Move keyboard focus into the new spread after native fragment navigation.
-    document.querySelectorAll('a[href="#research"]').forEach((link) => {
-        link.addEventListener("click", (event) => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-            requestAnimationFrame(() => {
-                render();
-                if (!researchScene.inert) document.getElementById("research-title").focus({ preventScroll: true });
-            });
-        });
-    });
-    document.fonts?.ready.then(() => {
-        measure();
-        if (initialResearch && location.hash === "#research" && openingPhase < .45) alignFragment();
-    });
+    document.fonts?.ready.then(measure);
     render();
 }
 

@@ -100,47 +100,14 @@ const fallbackLatestPaper = {
     source: "Google Scholar profile, verified against publisher metadata"
 };
 
-const coreAreas = [
-    {
-        title: "Attosecond science",
-        kicker: "Electronic motion in real time",
-        description: "Federico works on measurements where electronic motion is followed directly in time, using attosecond pulses and free-electron laser experiments.",
-        highlight: "electronic motion followed directly in time",
-        aside: "AI aside: even the agent's latency feels embarrassed by an attosecond."
-    },
-    {
-        title: "Soft X-ray and EUV physics",
-        kicker: "Seeing structure through short wavelengths",
-        description: "His work uses high-harmonic generation, isolated attosecond pulses, and transient absorption to study electronic structure.",
-        highlight: "electronic structure with soft X-rays",
-        aside: "AI aside: finally, a wavelength short enough to inspect the agent's hidden layers."
-    },
-    {
-        title: "Laser technology",
-        kicker: "Making difficult experiments behave",
-        description: "The experimental side includes few-femtosecond sources, beamline design, optical diagnostics, and stable ultrafast setups.",
-        highlight: "stable ultrafast setups",
-        aside: "AI aside: alignment is easier when the beam actually agrees to be aligned."
-    },
-    {
-        title: "Light-matter interaction",
-        kicker: "Where fields meet quantum response",
-        description: "Federico studies how intense light fields drive atoms, molecules, and materials, from experimental signals to microscopic dynamics.",
-        highlight: "from signals to microscopic dynamics",
-        aside: "AI aside: a classical field and a quantum system walk into a Hamiltonian."
-    }
-];
-
 document.addEventListener("DOMContentLoaded", () => {
     renderLatestPaper(fallbackLatestPaper);
     loadLatestPaper();
-    setupAreaSlider();
     setupCatPopover();
     renderPapers("all");
     setupFilters();
     setupPublicationFilters();
     setupScrollStory();
-    setupNavigationState();
 });
 
 async function loadLatestPaper() {
@@ -214,122 +181,6 @@ function escapeAttribute(value = "") {
     return escapeHtml(value).replace(/`/g, "&#096;");
 }
 
-function setupAreaSlider() {
-    const slider = document.querySelector(".area-slider");
-    const track = document.getElementById("areaTrack");
-    const tabs = [...document.querySelectorAll(".area-tab")];
-    const navButtons = [...document.querySelectorAll("[data-area-direction]")];
-    const progressBar = document.querySelector(".area-progress-bar");
-    const dotsContainer = document.querySelector(".area-dots");
-
-    if (!slider || !track || tabs.length === 0 || coreAreas.length === 0) {
-        return;
-    }
-
-    track.innerHTML = coreAreas.map((area, index) => `
-        <article class="area-card" id="area-panel-${index}" data-area-slide="${index}" role="tabpanel" aria-labelledby="area-tab-${index}" aria-hidden="${index === 0 ? "false" : "true"}">
-            <div class="area-card-topline">
-                <span class="area-card-index">${String(index + 1).padStart(2, "0")} / ${String(coreAreas.length).padStart(2, "0")}</span>
-                <span class="area-kicker">${escapeHtml(area.kicker)}</span>
-            </div>
-            <h3>${escapeHtml(area.title)}</h3>
-            <p>${renderHighlightedDescription(area.description, area.highlight)}</p>
-            <p class="area-ai-aside">${escapeHtml(area.aside)}</p>
-        </article>
-    `).join("");
-
-    if (dotsContainer) {
-        dotsContainer.innerHTML = coreAreas.map((area, index) => `
-            <button type="button" class="area-dot${index === 0 ? " active" : ""}" data-area-index="${index}" aria-label="Show ${escapeAttribute(area.title)}"></button>
-        `).join("");
-    }
-
-    const dots = [...document.querySelectorAll(".area-dot")];
-    const slides = [...document.querySelectorAll("[data-area-slide]")];
-
-    const renderArea = (index) => {
-        const normalizedIndex = (index + coreAreas.length) % coreAreas.length;
-        slider.dataset.active = String(normalizedIndex);
-        track.style.transform = `translateX(-${normalizedIndex * 100}%)`;
-
-        tabs.forEach((tab, tabIndex) => {
-            const isActive = tabIndex === normalizedIndex;
-            tab.classList.toggle("active", isActive);
-            tab.tabIndex = isActive ? 0 : -1;
-            tab.setAttribute("aria-selected", String(isActive));
-        });
-
-        dots.forEach((dot, dotIndex) => {
-            dot.classList.toggle("active", dotIndex === normalizedIndex);
-            dot.setAttribute("aria-pressed", String(dotIndex === normalizedIndex));
-        });
-
-        slides.forEach((slide, slideIndex) => {
-            slide.setAttribute("aria-hidden", String(slideIndex !== normalizedIndex));
-        });
-
-        if (progressBar) {
-            progressBar.style.width = `${((normalizedIndex + 1) / coreAreas.length) * 100}%`;
-        }
-    };
-
-    const goNext = () => {
-        const currentIndex = Number(slider.dataset.active || 0);
-        if (currentIndex === coreAreas.length - 1) {
-            showCatPopover(() => renderArea(0));
-            return;
-        }
-        renderArea(currentIndex + 1);
-    };
-
-    const goPrevious = () => renderArea(Number(slider.dataset.active || 0) - 1);
-
-    tabs.forEach((tab, index) => {
-        tab.id = `area-tab-${index}`;
-        tab.setAttribute("aria-controls", `area-panel-${index}`);
-        tab.addEventListener("click", () => renderArea(Number(tab.dataset.areaIndex)));
-        tab.addEventListener("keydown", (event) => {
-            const targetIndex = {
-                ArrowLeft: (index - 1 + tabs.length) % tabs.length,
-                ArrowRight: (index + 1) % tabs.length,
-                Home: 0,
-                End: tabs.length - 1
-            }[event.key];
-
-            if (targetIndex !== undefined) {
-                event.preventDefault();
-                renderArea(targetIndex);
-                tabs[targetIndex].focus();
-            }
-        });
-    });
-
-    navButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-            const direction = Number(button.dataset.areaDirection);
-            if (direction > 0) {
-                goNext();
-                return;
-            }
-            goPrevious();
-        });
-    });
-
-    dots.forEach((dot) => {
-        dot.addEventListener("click", () => renderArea(Number(dot.dataset.areaIndex)));
-    });
-
-    window.areaSlider = {
-        goTo: renderArea,
-        next: goNext,
-        previous: goPrevious
-    };
-
-    renderArea(0);
-}
-
-let catPopoverCallback = null;
-
 function setupCatPopover() {
     const popover = document.getElementById("catPopover");
     if (!popover) {
@@ -347,39 +198,13 @@ function setupCatPopover() {
         }
     });
 
-    popover.addEventListener("close", () => {
-        const callback = catPopoverCallback;
-        catPopoverCallback = null;
-        callback?.();
+    const trigger = document.querySelector(".observe-cat");
+    trigger.hidden = false;
+    trigger.addEventListener("click", () => {
+        const image = popover.querySelector("img[data-src]");
+        if (!image.hasAttribute("src")) image.src = image.dataset.src;
+        popover.showModal();
     });
-}
-
-function showCatPopover(afterClose) {
-    const popover = document.getElementById("catPopover");
-    if (!popover) {
-        if (typeof afterClose === "function") {
-            afterClose();
-        }
-        return;
-    }
-
-    catPopoverCallback = typeof afterClose === "function" ? afterClose : null;
-    const image = popover.querySelector("img[data-src]");
-    if (image && !image.hasAttribute("src")) {
-        image.src = image.dataset.src;
-    }
-    popover.showModal();
-}
-
-function renderHighlightedDescription(description, highlight) {
-    const safeDescription = escapeHtml(description);
-    const safeHighlight = escapeHtml(highlight);
-
-    if (!highlight || !safeDescription.includes(safeHighlight)) {
-        return safeDescription;
-    }
-
-    return safeDescription.replace(safeHighlight, `<strong>${safeHighlight}</strong>`);
 }
 
 function setupFilters() {
@@ -424,97 +249,165 @@ function setupPublicationFilters() {
 
 function setupScrollStory() {
     const header = document.querySelector(".site-header");
-    const hero = document.querySelector(".hero");
-    const chapters = [...document.querySelectorAll(".story-chapter")];
+    const sequence = document.querySelector(".opening-sequence");
+    const portraitScene = sequence.querySelector(".hero");
+    const researchScene = sequence.querySelector(".research-feature");
+    const heroInner = portraitScene.querySelector(".hero-inner");
+    const researchInner = researchScene.querySelector(".research-feature-inner");
+    const stage = sequence.querySelector(".opening-stage");
+    const anchor = sequence.querySelector(".research-mark");
+    const film = researchScene.querySelector(".research-film");
+    const drawFilm = typeof setupBenzeneFilm === "function" ? setupBenzeneFilm(film) : () => {};
+    const updateRows = typeof setupEditorialRows === "function" ? setupEditorialRows() : () => {};
     const timeline = document.querySelector(".timeline");
-    const timelineAxis = timeline.querySelector(".timeline-axis");
+    const axis = timeline.querySelector(".timeline-axis");
     const milestones = [...timeline.querySelectorAll(".timeline-item")];
-    const markers = milestones.map((milestone) => milestone.querySelector(".timeline-dot"));
-    const film = document.querySelector(".research-film");
-    const frames = film.querySelector(".film-frames");
-    const frameSheet = frames.querySelector("img");
-    const tilesPerRow = 6;
-    const frameCount = 36;
-    const clamp = (value) => Math.max(0, Math.min(1, value));
-    let pendingFrame = 0;
-    let lastFrame = -1;
+    const chapters = [...document.querySelectorAll(".story-chapter")];
+    const nav = [...document.querySelectorAll(".site-nav a[href^='#']")];
+    const selectors = ".research-index article, .timeline-item, .notes-section .paper-card";
+    const paperGrid = document.getElementById("papersGrid");
+    let entries = [...document.querySelectorAll(selectors)];
+    let scheduled = 0;
+    let runway = 1;
+    let pinned = false;
+    let openingPhase = 0;
+    const clamp = (n) => Math.max(0, Math.min(1, n));
+    const smooth = (t) => t * t * (3 - 2 * t);
+    const portion = (value, start, end) => clamp((value - start) / (end - start));
 
-    const render = () => {
-        pendingFrame = 0;
-
-        const headerBottom = header.getBoundingClientRect().bottom;
-        const viewHeight = Math.max(1, window.innerHeight - headerBottom);
-        const heroBounds = hero.getBoundingClientRect();
-        const axisBounds = timelineAxis.getBoundingClientRect();
-        const filmBounds = film.getBoundingClientRect();
-        const readingLine = headerBottom + viewHeight * 0.55;
-        const arrivals = chapters.map((chapter) =>
-            clamp((headerBottom + viewHeight * 0.94 - chapter.getBoundingClientRect().top) / (viewHeight * 0.56))
-        );
-        const nextMilestone = markers.findIndex((marker) => {
-            const { top, height } = marker.getBoundingClientRect();
-            return top + height / 2 > readingLine;
-        });
-        const currentMilestone = nextMilestone === -1 ? milestones.length - 1 : nextMilestone - 1;
-
-        hero.style.setProperty("--opening-travel", clamp((headerBottom - heroBounds.top) / heroBounds.height));
-        timeline.style.setProperty("--career-travel", clamp((readingLine - axisBounds.top) / axisBounds.height));
-        chapters.forEach((chapter, index) => chapter.style.setProperty("--chapter-arrival", arrivals[index]));
-        milestones.forEach((milestone, index) => milestone.classList.toggle("is-current-milestone", index === currentMilestone));
-
-        if (!frameSheet.complete || frameSheet.naturalWidth === 0) {
-            return;
+    // The rolling date/place are a visual index of the same five accessible cards.
+    const roll = document.createElement("div");
+    roll.className = "career-roll";
+    roll.setAttribute("aria-hidden", "true");
+    for (const [selector, name] of [[".timeline-year", "year"], [".timeline-flag", "place"]]) {
+        const reel = document.createElement("span");
+        const strip = document.createElement("span");
+        reel.className = "career-reel " + name;
+        for (const item of milestones) {
+            const label = document.createElement("b");
+            label.textContent = item.querySelector(selector).textContent;
+            strip.append(label);
         }
+        reel.append(strip);
+        roll.append(reel);
+    }
+    const career = document.getElementById("timeline");
+    career.querySelector(".section-heading").append(roll);
+    const dock = document.createElement("div");
+    dock.className = "career-mobile-dock";
+    dock.append(roll.cloneNode(true));
+    career.querySelector(".chapter-body").prepend(dock);
 
-        const centre = (filmBounds.top + filmBounds.height / 2 - headerBottom) / viewHeight;
-        // Run the shot while the frame passes through the reading area. Returning retraces the same frames.
-        const progress = clamp((0.85 - centre) / 0.53);
-        const nextFrame = Math.round(progress * (frameCount - 1));
-        if (nextFrame !== lastFrame) {
-            const x = nextFrame % tilesPerRow;
-            const y = Math.floor(nextFrame / tilesPerRow);
-            frameSheet.style.transform = `translate3d(${-100 * x / tilesPerRow}%, ${-100 * y / tilesPerRow}%, 0)`;
-            frames.hidden = false;
-            lastFrame = nextFrame;
-        }
-    };
-
-    const schedule = () => {
-        if (!pendingFrame) {
-            pendingFrame = requestAnimationFrame(render);
-        }
-    };
-
-    frameSheet.addEventListener("load", schedule, { once: true });
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    window.addEventListener("pageshow", schedule);
-    document.fonts?.ready.then(schedule);
-    schedule();
-}
-
-function setupNavigationState() {
-    const links = document.querySelectorAll(".site-nav a");
-    const header = document.querySelector(".site-header");
-    const sections = [...document.querySelectorAll("main section[id]")]
-        .filter((section) => section.id === "home" || [...links].some((link) => link.hash === `#${section.id}`));
-
-    const updateActiveLink = () => {
-        const activeSection = sections
-            .filter((section) => section.getBoundingClientRect().top <= header.offsetHeight + 65)
-            .pop();
-
-        links.forEach((link) => {
-            const isActive = activeSection && link.getAttribute("href") === `#${activeSection.id}`;
-            if (isActive) {
-                link.setAttribute("aria-current", "location");
-            } else {
-                link.removeAttribute("aria-current");
+    function render() {
+        scheduled = 0;
+        const headerHeight = header.offsetHeight;
+        const viewport = window.innerHeight;
+        const available = Math.max(1, viewport - headerHeight);
+        const trackTop = sequence.getBoundingClientRect().top;
+        const filmRect = film.getBoundingClientRect();
+        const readingLine = headerHeight + available * .56;
+        const chapterTops = chapters.map((section) => section.getBoundingClientRect().top);
+        const entryTops = entries.map((item) => item.getBoundingClientRect().top);
+        const markerTops = milestones.map((item) => item.getBoundingClientRect().top + 24);
+        const axisRect = axis.getBoundingClientRect();
+        const scrollRange = Math.max(1, document.documentElement.scrollHeight - viewport);
+        openingPhase = pinned ? clamp((headerHeight - trackTop) / runway) : 0;
+        const turn = smooth(portion(openingPhase, 0, .47));
+        const set = (el, name, value) => {
+            if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
+        };
+        set(header, "--page-read", clamp(window.scrollY / scrollRange).toFixed(4));
+        set(sequence, "--turn", turn.toFixed(4));
+        if (pinned) {
+            // Three edges of one printed spread arrive at slightly different offsets.
+            for (const [key, start, end] of [["a", .075, .465], ["b", .035, .425], ["c", 0, .38]]) {
+                set(stage, "--cut-" + key, ((1 - smooth(portion(openingPhase, start, end))) * 100).toFixed(2) + "%");
             }
+        }
+        researchScene.inert = pinned && openingPhase < .405;
+        portraitScene.inert = pinned && openingPhase >= .405;
+        const filmCentre = (filmRect.top + filmRect.height / 2 - headerHeight) / available;
+        drawFilm(pinned ? portion(openingPhase, .46, .96) : clamp((.87 - filmCentre) / .56));
+        chapters.forEach((section, i) => {
+            set(section, "--chapter-arrival", portion(viewport - chapterTops[i], 0, .54 * available).toFixed(3));
         });
-    };
+        entries.forEach((el, i) => {
+            set(el, "--entry", smooth(portion(viewport - entryTops[i], 0, available * .39)).toFixed(3));
+        });
+        const stop = markerTops.slice(1).reduce((sum, y) =>
+            sum + smooth(portion(readingLine - y, -available * .14, available * .10)), 0);
+        set(career, "--career-stop", stop.toFixed(4));
+        set(timeline, "--career-travel", clamp((readingLine - axisRect.top) / Math.max(1, axisRect.height)).toFixed(4));
+        milestones.forEach((item, i) => item.classList.toggle("is-current-milestone", i === Math.round(stop)));
 
-    updateActiveLink();
-    window.addEventListener("scroll", updateActiveLink, { passive: true });
-    window.addEventListener("resize", updateActiveLink);
+        let active = (pinned ? openingPhase > .405 : researchScene.getBoundingClientRect().top <= readingLine)
+            ? "#research" : "#home";
+        chapters.forEach((section, i) => {
+            if (chapterTops[i] < headerHeight + available * .23 && section.id !== "publications") active = "#" + section.id;
+        });
+        nav.forEach((link) => {
+            if (link.hash === active) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+        });
+        updateRows(viewport);
+    }
+
+    function schedule() {
+        if (!scheduled) scheduled = requestAnimationFrame(render);
+    }
+    function measure() {
+        document.documentElement.style.setProperty("--mast-height", header.offsetHeight + "px");
+        const available = Math.max(1, Math.min(window.innerHeight - header.offsetHeight, anchor.offsetHeight));
+        // Content can grow taller than the screen with large type, zoom or landscape.
+        // Use the natural stacked layout in that case so every link stays reachable.
+        const tallest = Math.max(heroInner.offsetHeight, researchInner.offsetHeight);
+        pinned = available >= tallest + 4 && available >= 355;
+        runway = Math.round(available * 1.55);
+        sequence.style.setProperty("--runway", runway + "px");
+        sequence.toggleAttribute("data-pinned", pinned);
+        if (pinned) {
+            researchScene.removeAttribute("id");
+            anchor.id = "research";
+        } else {
+            anchor.removeAttribute("id");
+            researchScene.id = "research";
+        }
+        schedule();
+    }
+
+    const sizeObserver = new ResizeObserver(measure);
+    [header, heroInner, researchInner].forEach((el) => sizeObserver.observe(el));
+    new ResizeObserver(schedule).observe(document.querySelector("main"));
+    new MutationObserver(() => {
+        entries = [...document.querySelectorAll(selectors)];
+        schedule();
+    }).observe(paperGrid, { childList: true });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", measure);
+    window.addEventListener("pageshow", measure);
+    document.addEventListener("toggle", schedule, true);
+    document.addEventListener("change", schedule);
+    measure();
+    // Browsers resolve a fragment at different points during initial layout and font loading.
+    const initialResearch = location.hash === "#research" && !window.scrollY;
+    function alignFragment() {
+        if (location.hash === "#research") document.getElementById("research").scrollIntoView({ behavior: "instant" });
+    }
+    if (location.hash === "#research") alignFragment();
+    // Move keyboard focus into the new spread after native fragment navigation.
+    document.querySelectorAll('a[href="#research"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            requestAnimationFrame(() => {
+                render();
+                if (!researchScene.inert) document.getElementById("research-title").focus({ preventScroll: true });
+            });
+        });
+    });
+    document.fonts?.ready.then(() => {
+        measure();
+        if (initialResearch && location.hash === "#research" && openingPhase < .45) alignFragment();
+    });
+    render();
 }
+

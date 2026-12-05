@@ -1,0 +1,186 @@
+/* A publication is typeset in three passes: the rule, year, and citation. */
+#publication-list {
+    border-top: 0;
+}
+
+#publication-list > li:not([hidden]) {
+    --row-shift: clamp(2rem, 6vw, 5.5rem);
+    --row-drop: 1.6rem;
+    position: relative;
+    grid-template-columns: clamp(3.5rem, 6.5vw, 6.5rem) minmax(0, 1fr);
+    gap: clamp(.75rem, 2vw, 2rem);
+    padding-block: clamp(1.25rem, 2.8vw, 2.7rem);
+    border-bottom: 0;
+    overflow: clip;
+    overflow-clip-margin: 5px;
+}
+
+#publication-list > li::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: #ad8478;
+    transform-origin: left;
+    transform: scaleX(calc(.09 + .91 * var(--row-arrival, 1)));
+    content: "";
+}
+
+#publication-list .academic-date {
+    color: #8b211e;
+    font: 400 clamp(1.65rem, 3.1vw, 3.2rem)/.92 "Instrument Serif", Georgia, serif;
+    letter-spacing: -.04em;
+    transform: translateY(calc(-1 * var(--row-drop) * (1 - var(--row-arrival, 1))));
+}
+
+#publication-list h3 {
+    margin: -.06em 0 .55rem;
+    font: 400 clamp(1.4rem, 2.2vw, 2.15rem)/1.05 "Instrument Serif", Georgia, serif;
+    letter-spacing: -.015em;
+    transform: translateX(calc(var(--row-shift) * (1 - var(--row-arrival, 1))));
+}
+
+#publication-list h3 a,
+#awards .academic-list h3 a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: .11em;
+}
+
+#publication-list h3 a:hover,
+#awards .academic-list h3 a:hover {
+    text-decoration-thickness: 2px;
+}
+
+#publication-list li > div > p {
+    font-size: .94rem;
+    line-height: 1.52;
+    transform: translateY(calc(var(--row-drop) * (1 - var(--row-arrival, 1))));
+}
+
+/* Award sheets share a reading position. Native sticky positioning also
+   lets the entire group leave naturally with the end of the section. */
+#awards .academic-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(.7rem, 1.4vw, 1.2rem);
+    border: 0;
+    isolation: isolate;
+}
+
+#awards .academic-list > li:not([hidden]) {
+    --sheet: #f5eee2;
+    --letter: #372321;
+    --date: #85251e;
+    --step: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    min-height: clamp(17rem, 23vw, 22rem);
+    padding: clamp(1.3rem, 3vw, 2.6rem);
+    border: 1px solid color-mix(in srgb, var(--letter) 24%, var(--sheet));
+    border-radius: 0;
+    color: var(--letter);
+    background: var(--sheet);
+}
+
+#awards .academic-list > li:nth-child(2) {
+    --sheet: #a33634;
+    --letter: #fff4e6;
+    --date: #fff0d9;
+    --step: 1;
+}
+
+#awards .academic-list > li:nth-child(3) {
+    --sheet: #eacfc1;
+    --letter: #3b2220;
+    --date: #762a26;
+    --step: 2;
+}
+
+#awards .academic-list > li:nth-child(4) {
+    --sheet: #472329;
+    --letter: #fff1e6;
+    --date: #f7c1aa;
+    --step: 3;
+}
+
+#awards .award-stack > li:not([hidden]) {
+    position: sticky;
+    top: calc(var(--award-dock) + var(--step) * 7px);
+}
+
+#awards .academic-list .academic-date {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    color: var(--date);
+    font: 400 clamp(2.8rem, 5.7vw, 6.1rem)/.85 "Instrument Serif", Georgia, serif;
+    letter-spacing: -.065em;
+}
+
+#awards .academic-date::after {
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: .52;
+    transform: scaleX(var(--row-arrival, 1));
+    transform-origin: left center;
+    content: "";
+}
+
+#awards .academic-list h3 {
+    max-width: 21ch;
+    font: 400 clamp(1.8rem, 3.4vw, 3.4rem)/.98 "Instrument Serif", Georgia, serif;
+    letter-spacing: -.025em;
+    transform: translateY(calc(1.6rem * (1 - var(--row-arrival, 1))));
+}
+
+#awards .academic-list a {
+    text-decoration-color: var(--date);
+}
+
+#awards .academic-list li > div > p {
+    max-width: 58ch;
+    margin-top: .7rem;
+    color: var(--letter);
+    font-size: .94rem;
+    line-height: 1.5;
+}
+
+#awards .academic-list li :focus-visible {
+    outline-color: var(--date);
+}
+
+/* Earlier sheets can still receive keyboard focus when covered by a later one. */
+#awards .academic-list > li:focus-within {
+    z-index: 2;
+}
+
+#publication-list li:focus-within h3,
+#publication-list li:focus-within .academic-date,
+#publication-list li:focus-within div > p,
+#awards li:focus-within h3 {
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #publication-list > li:not([hidden]) {
+        --row-shift: 1.45rem;
+        --row-drop: .5rem;
+    }
+    #awards .academic-list h3 {
+        transform: none;
+    }
+}
+
+@media print {
+    #awards .award-stack > li:not([hidden]) {
+        position: static;
+    }
+    #publication-list > li,
+    #awards .academic-list > li {
+        --row-arrival: 1 !important;
+    }
+}

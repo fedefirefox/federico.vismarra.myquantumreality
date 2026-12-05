@@ -170,28 +170,29 @@ function escapeAttribute(value = "") {
 }
 
 function setupCatPopover() {
-    const popover = document.getElementById("catPopover");
-    if (!popover) {
-        return;
-    }
+    const dialog = document.getElementById("catPopover");
+    const opener = document.querySelector(".observe-cat");
+    if (!opener || typeof dialog?.showModal !== "function") return;
 
-    const closeButtons = popover.querySelectorAll(".cat-close, .cat-collapse");
-    closeButtons.forEach((button) => {
-        button.addEventListener("click", () => popover.close());
-    });
-
-    popover.addEventListener("click", (event) => {
-        if (event.target === popover) {
-            popover.close();
-        }
-    });
-
-    const trigger = document.querySelector(".observe-cat");
-    trigger.hidden = false;
-    trigger.addEventListener("click", () => {
-        const image = popover.querySelector("img[data-src]");
+    opener.hidden = false;
+    opener.addEventListener("click", () => {
+        const image = dialog.querySelector("img[data-src]");
         if (!image.hasAttribute("src")) image.src = image.dataset.src;
-        popover.showModal();
+        dialog.showModal();
+    });
+    for (const button of dialog.querySelectorAll(".cat-close, .cat-collapse")) {
+        button.addEventListener("click", () => dialog.close());
+    }
+    dialog.addEventListener("click", (event) => {
+        if (event.target !== dialog) return;
+        const box = dialog.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right ||
+            event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+        dialog.querySelector(".cat-asides").open = false;
+        dialog.scrollTop = 0;
+        opener.focus({ preventScroll: true });
     });
 }
 
@@ -244,12 +245,9 @@ function setupScrollStory() {
     const film = panel.querySelector(".research-film");
     const drawFilm = typeof setupBenzeneFilm === "function" ? setupBenzeneFilm(film) : () => {};
     const updateRows = typeof setupEditorialRows === "function" ? setupEditorialRows() : () => {};
-    const timeline = document.querySelector(".timeline");
-    const axis = timeline.querySelector(".timeline-axis");
-    const milestones = [...timeline.querySelectorAll(".timeline-item")];
     const chapters = [...document.querySelectorAll(".story-chapter")];
     const nav = [...document.querySelectorAll(".site-nav a[href^='#']")];
-    const selectors = ".research-index article, .timeline-item, .notes-section .paper-card";
+    const selectors = ".research-index article, .notes-section .paper-card";
     const paperGrid = document.getElementById("papersGrid");
     const desktopLayout = window.matchMedia("(min-width: 901px)");
     let entries = [...document.querySelectorAll(selectors)];
@@ -260,29 +258,6 @@ function setupScrollStory() {
     const clamp = (n) => Math.max(0, Math.min(1, n));
     const smooth = (t) => t * t * (3 - 2 * t);
     const portion = (value, start, end) => clamp((value - start) / (end - start));
-
-    // The rolling date/place are a visual index of the same five accessible cards.
-    const roll = document.createElement("div");
-    roll.className = "career-roll";
-    roll.setAttribute("aria-hidden", "true");
-    for (const [selector, name] of [[".timeline-year", "year"], [".timeline-flag", "place"]]) {
-        const reel = document.createElement("span");
-        const strip = document.createElement("span");
-        reel.className = "career-reel " + name;
-        for (const item of milestones) {
-            const label = document.createElement("b");
-            label.textContent = item.querySelector(selector).textContent;
-            strip.append(label);
-        }
-        reel.append(strip);
-        roll.append(reel);
-    }
-    const career = document.getElementById("timeline");
-    career.querySelector(".section-heading").append(roll);
-    const dock = document.createElement("div");
-    dock.className = "career-mobile-dock";
-    dock.append(roll.cloneNode(true));
-    career.querySelector(".chapter-body").prepend(dock);
 
     function render() {
         scheduled = 0;
@@ -295,8 +270,6 @@ function setupScrollStory() {
         const readingLine = headerHeight + available * .56;
         const chapterTops = chapters.map((section) => section.getBoundingClientRect().top);
         const entryTops = entries.map((item) => item.getBoundingClientRect().top);
-        const markerTops = milestones.map((item) => item.getBoundingClientRect().top + 24);
-        const axisRect = axis.getBoundingClientRect();
         const scrollRange = Math.max(1, document.documentElement.scrollHeight - viewport);
         const set = (el, name, value) => {
             if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
@@ -321,18 +294,9 @@ function setupScrollStory() {
         entries.forEach((el, i) => {
             set(el, "--entry", smooth(portion(viewport - entryTops[i], 0, available * .39)).toFixed(3));
         });
-        const milestoneLine = desktopLayout.matches ? headerHeight + available * .35 : readingLine;
-        const stop = markerTops.slice(1).reduce((sum, y) => {
-            if (desktopLayout.matches) return sum + Number(y <= milestoneLine);
-            return sum + smooth(portion(milestoneLine - y, -available * .14, available * .10));
-        }, 0);
-        set(career, "--career-stop", stop.toFixed(4));
-        set(timeline, "--career-travel", clamp((milestoneLine - axisRect.top) / Math.max(1, axisRect.height)).toFixed(4));
-        milestones.forEach((item, i) => item.classList.toggle("is-current-milestone", i === Math.round(stop)));
-
         let active = researchTop <= readingLine ? "#research" : "#home";
         chapters.forEach((section, i) => {
-            if (chapterTops[i] < headerHeight + available * .23 && section.id !== "publications") active = "#" + section.id;
+            if (chapterTops[i] < headerHeight + available * .23) active = "#" + section.id;
         });
         nav.forEach((link) => {
             if (link.hash === active) link.setAttribute("aria-current", "location");

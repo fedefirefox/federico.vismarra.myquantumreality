@@ -593,7 +593,7 @@ h3 {
     font-size: clamp(1rem, 1.32vw, 1.13rem);
 }
 
-.current-research a {
+.current-research > a {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
@@ -2189,7 +2189,7 @@ html:has(.home-page) { scroll-padding-top: var(--mast-height, 4rem); }
     .current-research h2 { order: 0; margin-bottom: 1.1rem; font-size: clamp(2.75rem, min(12vw, 7.5svh), 4.4rem); }
     .research-film { order: 1; align-self: center; width: min(100%, 52svh, 30rem); max-width: none; }
     .current-research p { order: 2; margin: 1.1rem 0 .2rem; font-size: .97rem; line-height: 1.48; }
-    .current-research a { order: 3; align-self: flex-start; }
+    .current-research > a { order: 3; align-self: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
     .home-page {

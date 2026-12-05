@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Attosecond pulse">
+  <rect width="64" height="64" rx="15" fill="#8c1515"/>
+  <path d="M5.5 32
+           C8 32 8.5 30.5 10 30.5
+           C12.5 30.5 13 39 16 39
+           C19.8 39 20.7 12.5 25 12.5
+           C30 12.5 32.2 51.5 37 51.5
+           C41.4 51.5 42.2 23 45.8 23
+           C48.7 23 49.8 34.2 52.5 34.2
+           C54.9 34.2 55.3 32 58.5 32"
+        fill="none" stroke="#fff8ec" stroke-width="4.8" stroke-linecap="round"/>
+</svg>

@@ -1,9 +1,7 @@
 function setupEditorialRows() {
-    const publicationList = document.getElementById("publication-list");
     const awardList = document.querySelector("#awards .academic-list");
     const header = document.querySelector(".site-header");
-    const rows = [...publicationList.children, ...awardList.children];
-    const awardRows = [...awardList.children];
+    const rows = [...awardList.children];
     const lastProgress = new WeakMap();
     let lastHeaderHeight = -1;
 
@@ -12,8 +10,8 @@ function setupEditorialRows() {
     function update(viewportHeight = window.innerHeight) {
         const headerHeight = Math.ceil(header.getBoundingClientRect().height);
         const availableHeight = Math.max(1, viewportHeight - headerHeight);
-        const bounds = rows.map((row) => row.hidden ? null : row.getBoundingClientRect());
-        const cardFits = bounds.slice(-awardRows.length).every((rect) =>
+        const bounds = rows.map(row => row.getBoundingClientRect());
+        const cardFits = bounds.every((rect) =>
             rect.height + 72 < availableHeight);
 
         if (headerHeight !== lastHeaderHeight) {
@@ -23,7 +21,6 @@ function setupEditorialRows() {
         awardList.classList.toggle("award-stack", cardFits);
 
         rows.forEach((row, index) => {
-            if (!bounds[index]) return;
             const position = (viewportHeight - bounds[index].top) / (availableHeight * 0.37);
             const t = Math.max(0, Math.min(1, position));
             const progress = (t * t * (3 - 2 * t)).toFixed(3);
@@ -33,7 +30,5 @@ function setupEditorialRows() {
         });
     }
 
-    document.getElementById("publication-controls").addEventListener("change", () =>
-        requestAnimationFrame(() => update()));
     return update;
 }

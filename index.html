@@ -25,8 +25,8 @@
     <meta name="twitter:image" content="https://fedefirefox.github.io/federico.vismarra.myquantumreality/assets/federico-vismarra-headshot-profile.jpg">
     <meta name="twitter:image:alt" content="Portrait of Federico Vismarra">
     <link rel="icon" href="assets/favicon.svg?v=cardinal" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261204-career-line">
-    <link rel="stylesheet" href="section-rows.css?v=20261204-edition">
+    <link rel="stylesheet" href="styles.css?v=20261204-research-sidebar">
+    <link rel="stylesheet" href="section-rows.css?v=20261204-research-sidebar">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -107,9 +107,9 @@
     <header class="site-header">
         <a class="brand" href="#home" aria-label="Federico Vismarra home">Federico Vismarra</a>
         <nav class="site-nav" aria-label="Primary navigation">
+            <a href="#about">About</a>
             <a href="#research">Research</a>
             <a href="#publications"><span class="full-nav-label">Publications</span><span class="short-nav-label">Papers</span></a>
-            <a href="#about">About</a>
             <a href="#timeline">Timeline</a>
             <a href="#awards">Awards</a>
             <a href="#notes">Notes</a>
@@ -119,15 +119,16 @@
 
     <main id="main-content">
         <section class="hero" id="home" aria-labelledby="home-title">
-          <div class="hero-inner">
+          <div class="hero-inner" id="about">
             <div class="hero-copy">
                 <div class="hero-intro">
                     <p class="eyebrow">Attosecond physics</p>
                     <h1 id="home-title"><span class="given-name">Federico</span> <span class="family-name">Vismarra</span></h1>
                     <p class="hero-lede">I use attosecond light to study how electrons move in atoms, molecules, and materials.</p>
+                    <p class="hero-bio">At Politecnico di Milano, I developed attosecond light sources to study charge transfer in molecules. At ETH Zürich, I helped build a tabletop soft X-ray beamline.</p>
                 </div>
                 <div class="hero-affiliation">
-                    <p class="hero-subtitle"><span class="role-title">Project Scientist</span><span class="role-join"> at </span><span class="role-lab">SLAC National Accelerator Laboratory</span><span class="role-join">, </span><span class="role-university">Stanford University</span></p>
+                    <p class="hero-subtitle"><span class="role-title">Project Scientist</span><span class="role-join"> at </span><a class="role-lab" href="https://www6.slac.stanford.edu/">SLAC National Accelerator Laboratory</a><span class="role-join">, </span><a class="role-university" href="https://www.stanford.edu/">Stanford University</a></p>
                     <div class="hero-actions">
                         <a class="hero-action" href="#research">My research <span aria-hidden="true">↘</span></a>
                         <a class="hero-action" href="#notes">My physics notes <span aria-hidden="true">↘</span></a>
@@ -159,53 +160,45 @@
             </div>
         </section>
         <section class="research-more section" aria-labelledby="core-heading">
-                <article class="latest-paper" id="latestPaper" aria-live="polite">
-                    <p class="eyebrow">Featured Publication</p>
-                    <h3>Self-compressed waveform-stable light transients enabling water-window attosecond spectroscopy</h3>
-                    <div class="latest-paper-meta"><span>Nature Photonics</span><span>2026</span></div>
-                    <p>A recent paper on water-window attosecond spectroscopy using self-compressed, waveform-stable light transients.</p>
-                    <a class="latest-paper-link" href="https://www.nature.com/articles/s41566-025-01802-1" target="_blank" rel="noopener">Read the paper</a>
-                </article>
-                <div class="research-index">
-                    <h2 id="core-heading" class="eyebrow">Research areas</h2>
-                    <article><h3>Attosecond science</h3><p>Attosecond pulses and free-electron lasers let us follow electronic motion directly in time.</p></article>
-                    <article><h3>Soft X-ray and EUV physics</h3><p>High-harmonic generation, isolated attosecond pulses and transient absorption reveal electronic structure.</p></article>
-                    <article><h3>Laser technology</h3><p>Few-femtosecond sources, beamline design and optical diagnostics underpin these experiments.</p></article>
-                    <article class="research-cat" id="light-matter">
-                        <div>
-                            <h3>Light–matter interaction</h3>
-                            <p>Experiments and microscopic models probe how intense fields drive atoms, molecules and materials.</p>
-                        </div>
-                        <button class="observe-cat" type="button" aria-label="Open the box to observe Schrödinger’s cat"
-                                aria-haspopup="dialog" aria-controls="catPopover" hidden>
-                            <svg width="86" height="58" viewBox="0 0 86 58" fill="none" aria-hidden="true" focusable="false">
-                                <g stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="m9 25 26-8 39 7-26 9z" fill="#e8d6c1"/>
-                                    <g class="box-ears">
-                                        <path d="M25 24q-2-4 0-9l-1-9 9 7q5-3 11-1l8-7-1 11q3 4 2 8" fill="#faf5eb"/>
-                                        <path d="m26 10 3 4m20-4-2 3m-19 5 2 1m12-2-2 1m-7 2 2 .4m-9-.7-6-1m26 .8 6-1.7"/>
-                                    </g>
-                                    <path d="m9 25 14-5 26 6 12-3 13 1-26 9z" fill="#f5e9d8"/>
-                                    <path d="m9 25 39 8v21L10 45z" fill="#eedfca"/>
-                                    <path d="m48 33 26-9-1 20-25 10z" fill="#e4cdb5"/>
-                                    <path d="m15 40 7 1.8m34 5 6-2"/>
+            <div class="research-index">
+                <h2 id="core-heading" class="eyebrow">Research areas</h2>
+                <article><h3>Attosecond science</h3><p>Attosecond pulses and free-electron lasers let us follow electronic motion directly in time.</p></article>
+                <article><h3>Soft X-ray and EUV physics</h3><p>High-harmonic generation, isolated attosecond pulses and transient absorption reveal electronic structure.</p></article>
+                <article><h3>Laser technology</h3><p>Few-femtosecond sources, beamline design and optical diagnostics underpin these experiments.</p></article>
+                <article class="research-cat" id="light-matter">
+                    <div>
+                        <h3>Light–matter interaction</h3>
+                        <p>Experiments and microscopic models probe how intense fields drive atoms, molecules and materials.</p>
+                    </div>
+                    <button class="observe-cat" type="button" aria-label="Open the box to observe Schrödinger’s cat"
+                            aria-haspopup="dialog" aria-controls="catPopover" hidden>
+                        <svg width="86" height="58" viewBox="0 0 86 58" fill="none" aria-hidden="true" focusable="false">
+                            <g stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m9 25 26-8 39 7-26 9z" fill="#e8d6c1"/>
+                                <g class="box-ears">
+                                    <path d="M25 24q-2-4 0-9l-1-9 9 7q5-3 11-1l8-7-1 11q3 4 2 8" fill="#faf5eb"/>
+                                    <path d="m26 10 3 4m20-4-2 3m-19 5 2 1m12-2-2 1m-7 2 2 .4m-9-.7-6-1m26 .8 6-1.7"/>
                                 </g>
-                                <text x="25" y="43" transform="rotate(10 25 43)" fill="currentColor"
-                                      font-family="Georgia, serif" font-style="italic" font-size="18">ψ</text>
-                            </svg>
-                            <span>Open the box</span>
-                        </button>
-                    </article>
-                </div>
-        </section>
-
-        <section id="publications" class="section publications-section story-chapter" aria-labelledby="publications-heading">
-            <div class="chapter-layout">
-                <div class="section-heading">
-                    <h2 id="publications-heading">Selected publications</h2>
-                    <p><a href="https://orcid.org/0000-0002-2348-2749">ORCID record</a> · <a href="https://scholar.google.com/citations?user=dOk0jQgAAAAJ&amp;hl=en">Google Scholar</a></p>
-                </div>
-                <div class="chapter-body">
+                                <path d="m9 25 14-5 26 6 12-3 13 1-26 9z" fill="#f5e9d8"/>
+                                <path d="m9 25 39 8v21L10 45z" fill="#eedfca"/>
+                                <path d="m48 33 26-9-1 20-25 10z" fill="#e4cdb5"/>
+                                <path d="m15 40 7 1.8m34 5 6-2"/>
+                            </g>
+                            <text x="25" y="43" transform="rotate(10 25 43)" fill="currentColor"
+                                  font-family="Georgia, serif" font-style="italic" font-size="18">ψ</text>
+                        </svg>
+                        <span>Open the box</span>
+                    </button>
+                </article>
+            </div>
+            <aside class="publication-sidebar" aria-label="Publications">
+                <article class="latest-paper" id="latestPaper">
+                    <p class="eyebrow">Featured Publication</p>
+                    <h3><a href="https://www.nature.com/articles/s41566-025-01802-1" target="_blank" rel="noopener">Self-compressed waveform-stable light transients enabling water-window attosecond spectroscopy</a></h3>
+                    <p class="latest-paper-meta"><cite>Nature Photonics</cite> · 2026</p>
+                </article>
+                <details id="publications">
+                    <summary id="publications-heading">Selected publications</summary>
                     <div class="publication-controls" id="publication-controls" hidden>
                         <label>Topic
                             <select id="publication-topic" aria-controls="publication-list">
@@ -262,71 +255,9 @@
                             <p><cite>Ultrafast Science</cite> · How aberrations in the driving beam affect high-harmonic wavefronts.</p></div>
                         </li>
                     </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="section about-section story-chapter" aria-labelledby="about-title">
-            <div class="about-layout">
-                <div class="about-copy">
-                    <p class="eyebrow">About</p>
-                    <h2 id="about-title">Light catching electrons in motion.</h2>
-                    <p>I trained in engineering physics in Milano. For my PhD at Politecnico di Milano, I developed attosecond light sources and used them to study how charge moves through molecules.</p>
-                    <p>At ETH Zürich, I helped build a tabletop beamline for soft X-ray spectroscopy. Today I work at SLAC’s Linac Coherent Light Source, where a free-electron laser lets us probe what happens in the first instants after light hits matter.</p>
-                </div>
-                <aside class="hero-contact" aria-label="Research profile and professional links">
-                    <h2>Profiles &amp; CV</h2>
-                    <div class="affiliation-strip" aria-label="Current institutional affiliations">
-                        <a class="affiliation-badge slac-badge" href="https://www6.slac.stanford.edu/" target="_blank" rel="noopener" aria-label="Open SLAC National Accelerator Laboratory website">
-                            <img src="assets/institutions/slac.png" alt="SLAC logo">
-                        </a>
-                        <a class="affiliation-badge stanford-badge" href="https://www.stanford.edu/" target="_blank" rel="noopener" aria-label="Open Stanford University website">
-                            <img src="assets/institutions/stanford.webp" alt="Stanford University logo">
-                        </a>
-                    </div>
-                    <div class="hero-contact-grid">
-                        <a href="https://scholar.google.com/citations?user=dOk0jQgAAAAJ&hl=en" target="_blank" rel="noopener">
-                            <span class="link-label">
-                                <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M12 3 2 9l10 6 10-6-10-6Z"></path>
-                                    <path d="M6 12.5V16c1.8 1.8 3.8 2.7 6 2.7s4.2-.9 6-2.7v-3.5l-6 3.6-6-3.6Z"></path>
-                                </svg>
-                                Google Scholar
-                            </span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/federico-vismarra-810713168" target="_blank" rel="noopener">
-                            <span class="link-label">
-                                <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M5.2 8.6h3.3v10.2H5.2V8.6Zm1.7-4.9a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Zm4.1 4.9h3.2V10c.5-.8 1.5-1.7 3.1-1.7 3.3 0 3.9 2.2 3.9 5v5.5h-3.3v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6v5H11V8.6Z"></path>
-                                </svg>
-                                LinkedIn
-                            </span>
-                        </a>
-                        <a href="https://github.com/fedefirefox" target="_blank" rel="noopener">
-                            <span class="link-label">
-                                <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M12 2.5a9.7 9.7 0 0 0-3.1 18.9c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.7-1.4-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1.1-2.7-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.6 9.6 0 0 1 5.1 0c1.9-1.4 2.8-1.1 2.8-1.1.6 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.6 4.9.4.3.8 1 .8 2v2.5c0 .3.2.6.8.5A9.7 9.7 0 0 0 12 2.5Z"></path>
-                                </svg>
-                                GitHub
-                            </span>
-                        </a>
-                        <a href="cv.pdf" download="Federico-Vismarra-CV.pdf">
-                            <span class="link-label">
-                                <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M6 3.5h8.2L18 7.3v13.2H6v-17Zm7.4 1.8V8h2.7l-2.7-2.7ZM8.4 11h7.2v1.4H8.4V11Zm0 3h7.2v1.4H8.4V14Zm0 3h4.8v1.4H8.4V17Z"></path>
-                                </svg>
-                                CV (PDF)
-                            </span>
-                        </a>
-                    </div>
-                    <figure class="pulse-scene">
-                        <div class="pulse-beam">
-                            <img class="pulse-packet" src="assets/soft-xray-pulse.svg" width="560" height="104"
-                                 alt="Illustrative electric field of an attosecond soft X-ray pulse inside a Gaussian envelope.">
-                        </div>
-                    </figure>
-                </aside>
-            </div>
+                </details>
+                <p class="publication-profiles"><a href="https://orcid.org/0000-0002-2348-2749">ORCID record</a> · <a href="https://scholar.google.com/citations?user=dOk0jQgAAAAJ&amp;hl=en">Google Scholar</a></p>
+            </aside>
         </section>
 
         <section id="timeline" class="section timeline-section story-chapter" aria-labelledby="career-heading">
@@ -539,21 +470,34 @@
     </dialog>
 
     <footer class="site-footer">
-        <div>
+        <div class="footer-signature">
             <strong>Federico Vismarra</strong>
-            <p>Attosecond science, soft X-ray physics, and course-style notes on quantum physics and optics.</p>
+            <figure class="pulse-scene">
+                <div class="pulse-beam">
+                    <img class="pulse-packet" src="assets/soft-xray-pulse.svg" width="560" height="104"
+                         alt="Illustrative electric field of an attosecond soft X-ray pulse inside a Gaussian envelope.">
+                </div>
+            </figure>
+        </div>
+        <nav class="footer-profiles" aria-label="Professional profiles and downloadable CV">
+            <a href="https://scholar.google.com/citations?user=dOk0jQgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/federico-vismarra-810713168" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/fedefirefox" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="cv.pdf" download="Federico-Vismarra-CV.pdf">Download CV (PDF) <span aria-hidden="true">↓</span></a>
+        </nav>
+        <div class="footer-end">
             <details class="site-note">
                 <summary>About this site</summary>
                 <p>This website was entirely made by Federico's AI agent using old material. If it sounds too polished, blame the silicon intern.</p>
                 <p><em>AI joke: the agent tried to overfit the punchline, but the validation set only laughed in JSON.</em></p>
             </details>
+            <a class="footer-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
         </div>
-        <a href="#home">Back to top</a>
     </footer>
 
     <script src="benzene-film.js?v=20261204-edition"></script>
-    <script src="section-rows.js?v=20261204-edition"></script>
-    <script src="script.js?v=20261204-career-line"></script>
+    <script src="section-rows.js?v=20261204-research-sidebar"></script>
+    <script src="script.js?v=20261204-research-sidebar"></script>
 </body>
 </html>
 

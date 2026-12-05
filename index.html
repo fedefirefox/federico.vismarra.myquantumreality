@@ -25,7 +25,7 @@
     <meta name="twitter:image" content="https://fedefirefox.github.io/federico.vismarra.myquantumreality/assets/federico-vismarra-headshot-profile.jpg">
     <meta name="twitter:image:alt" content="Portrait of Federico Vismarra">
     <link rel="icon" href="assets/favicon.svg?v=cardinal" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261204-landscape">
+    <link rel="stylesheet" href="styles.css?v=20261204-career-line">
     <link rel="stylesheet" href="section-rows.css?v=20261204-edition">
     <script type="application/ld+json">
     {
@@ -108,11 +108,12 @@
         <a class="brand" href="#home" aria-label="Federico Vismarra home">Federico Vismarra</a>
         <nav class="site-nav" aria-label="Primary navigation">
             <a href="#research">Research</a>
+            <a href="#publications"><span class="full-nav-label">Publications</span><span class="short-nav-label">Papers</span></a>
             <a href="#about">About</a>
             <a href="#timeline">Timeline</a>
             <a href="#awards">Awards</a>
             <a href="#notes">Notes</a>
-            <a href="cv.html">CV</a>
+            <a class="nav-cv" href="cv.html">CV</a>
         </nav>
     </header>
 
@@ -128,7 +129,8 @@
                 <div class="hero-affiliation">
                     <p class="hero-subtitle"><span class="role-title">Project Scientist</span><span class="role-join"> at </span><span class="role-lab">SLAC National Accelerator Laboratory</span><span class="role-join">, </span><span class="role-university">Stanford University</span></p>
                     <div class="hero-actions">
-                        <a class="hero-action" href="#research">Explore research <span aria-hidden="true">↘</span></a>
+                        <a class="hero-action" href="#research">My research <span aria-hidden="true">↘</span></a>
+                        <a class="hero-action" href="#notes">My physics notes <span aria-hidden="true">↘</span></a>
                         <a class="hero-action" href="cv.html">View CV <span aria-hidden="true">↗</span></a>
                     </div>
                 </div>
@@ -146,7 +148,7 @@
                 <div class="research-feature-inner">
                     <div class="current-research">
                         <h2 id="research-title">Attosecond Science and Ultrafast Physics <span>at SLAC</span></h2>
-                        <p>In a pump–probe experiment, one pulse starts the dynamics and a second samples the system at a controlled delay. At LCLS, soft X-ray pulses let Federico probe electronic motion on its natural timescale.</p>
+                        <p>At LCLS, I use soft X-rays to follow electrons in motion. In a pump–probe experiment, one pulse excites the sample and a second probes it. Changing the delay lets us watch the electronic response unfold.</p>
                         <a href="#publications">Explore selected papers <span aria-hidden="true">↘</span></a>
                     </div>
                     <figure class="research-film" role="img" aria-label="Illustration of a soft X-ray pulse crossing benzene and a photoelectron leaving the ring.">
@@ -169,8 +171,31 @@
                     <article><h3>Attosecond science</h3><p>Attosecond pulses and free-electron lasers let us follow electronic motion directly in time.</p></article>
                     <article><h3>Soft X-ray and EUV physics</h3><p>High-harmonic generation, isolated attosecond pulses and transient absorption reveal electronic structure.</p></article>
                     <article><h3>Laser technology</h3><p>Few-femtosecond sources, beamline design and optical diagnostics underpin these experiments.</p></article>
-                    <article><h3>Light–matter interaction</h3><p>Experiments and microscopic models probe how intense fields drive atoms, molecules and materials.</p></article>
-                    <button class="observe-cat" type="button" aria-label="Observe Schrödinger’s cat" title="Observe Schrödinger’s cat" hidden>ψ</button>
+                    <article class="research-cat" id="light-matter">
+                        <div>
+                            <h3>Light–matter interaction</h3>
+                            <p>Experiments and microscopic models probe how intense fields drive atoms, molecules and materials.</p>
+                        </div>
+                        <button class="observe-cat" type="button" aria-label="Open the box to observe Schrödinger’s cat"
+                                aria-haspopup="dialog" aria-controls="catPopover" hidden>
+                            <svg width="86" height="58" viewBox="0 0 86 58" fill="none" aria-hidden="true" focusable="false">
+                                <g stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m9 25 26-8 39 7-26 9z" fill="#e8d6c1"/>
+                                    <g class="box-ears">
+                                        <path d="M25 24q-2-4 0-9l-1-9 9 7q5-3 11-1l8-7-1 11q3 4 2 8" fill="#faf5eb"/>
+                                        <path d="m26 10 3 4m20-4-2 3m-19 5 2 1m12-2-2 1m-7 2 2 .4m-9-.7-6-1m26 .8 6-1.7"/>
+                                    </g>
+                                    <path d="m9 25 14-5 26 6 12-3 13 1-26 9z" fill="#f5e9d8"/>
+                                    <path d="m9 25 39 8v21L10 45z" fill="#eedfca"/>
+                                    <path d="m48 33 26-9-1 20-25 10z" fill="#e4cdb5"/>
+                                    <path d="m15 40 7 1.8m34 5 6-2"/>
+                                </g>
+                                <text x="25" y="43" transform="rotate(10 25 43)" fill="currentColor"
+                                      font-family="Georgia, serif" font-style="italic" font-size="18">ψ</text>
+                            </svg>
+                            <span>Open the box</span>
+                        </button>
+                    </article>
                 </div>
         </section>
 
@@ -246,8 +271,8 @@
                 <div class="about-copy">
                     <p class="eyebrow">About</p>
                     <h2 id="about-title">Light catching electrons in motion.</h2>
-                    <p>At SLAC’s Linac Coherent Light Source, Federico uses ultrafast laser methods and soft X-ray free-electron lasers to study electronic motion in matter.</p>
-                    <p>Before SLAC, he worked at ETH Zürich and Politecnico di Milano, where he completed a PhD in Physics on attosecond pulse generation for spectroscopy of optoelectronic molecular systems.</p>
+                    <p>I trained in engineering physics in Milano. For my PhD at Politecnico di Milano, I developed attosecond light sources and used them to study how charge moves through molecules.</p>
+                    <p>At ETH Zürich, I helped build a tabletop beamline for soft X-ray spectroscopy. Today I work at SLAC’s Linac Coherent Light Source, where a free-electron laser lets us probe what happens in the first instants after light hits matter.</p>
                 </div>
                 <aside class="hero-contact" aria-label="Research profile and professional links">
                     <h2>Profiles &amp; CV</h2>
@@ -308,10 +333,10 @@
             <div class="chapter-layout">
                 <div class="section-heading">
                     <p class="eyebrow">Career Timeline</p>
-                    <h2 id="career-heading">From engineering physics to attosecond science.</h2>
+                    <h2 id="career-heading">From POLIMI to SLAC</h2>
                 </div>
                 <div class="chapter-body">
-                    <div class="timeline-shell" role="region" aria-label="Career milestones">
+                    <div class="timeline-shell" role="region" aria-label="Career milestones" tabindex="0">
                         <div class="timeline">
                             <div class="timeline-axis" aria-hidden="true"></div>
                             <article class="timeline-item">
@@ -322,6 +347,7 @@
                                     </a>
                                     <div class="timeline-meta">
                                         <span class="timeline-year">2020</span>
+                                        <span class="timeline-place">Milano</span>
                                         <span class="timeline-flag flag-it">Italy</span>
                                     </div>
                                     <h3>MSc in Engineering Physics</h3>
@@ -340,6 +366,7 @@
                                     </a>
                                     <div class="timeline-meta">
                                         <span class="timeline-year">2022</span>
+                                        <span class="timeline-place">Lund</span>
                                         <span class="timeline-flag flag-se">Sweden</span>
                                     </div>
                                     <h3>Visiting Researcher</h3>
@@ -359,6 +386,7 @@
                                     </a>
                                     <div class="timeline-meta">
                                         <span class="timeline-year">2024</span>
+                                        <span class="timeline-place">Milano</span>
                                         <span class="timeline-flag flag-it">Italy</span>
                                     </div>
                                     <h3>PhD in Physics</h3>
@@ -378,6 +406,7 @@
                                     </a>
                                     <div class="timeline-meta">
                                         <span class="timeline-year">2024</span>
+                                        <span class="timeline-place">Zürich</span>
                                         <span class="timeline-flag flag-ch">Switzerland</span>
                                     </div>
                                     <h3>Postdoctoral Fellow</h3>
@@ -402,6 +431,7 @@
                                     </div>
                                     <div class="timeline-meta">
                                         <span class="timeline-year">2026</span>
+                                        <span class="timeline-place">SLAC</span>
                                         <span class="timeline-flag flag-us">USA</span>
                                     </div>
                                     <h3>Project Scientist at SLAC</h3>
@@ -457,7 +487,7 @@
                 <div class="section-heading">
                     <p class="eyebrow">Course Notes</p>
                     <h2 id="notes-heading">Physics notes and explainers</h2>
-                    <p>These are not Federico's research papers. They are course-style notes and topic explainers he wrote while working through key ideas in optics, quantum physics, superconductivity, spintronics, and light-matter interaction.</p>
+                    <p>I wrote these notes while working through questions in the lab and on paper, from <a href="papers/gasjetcharacterization.pdf">how to measure a gas jet with interference fringes</a> to <a href="papers/i__imaginary_units.pdf">what we mean by √−1</a>.</p>
                 </div>
                 <div class="chapter-body">
                     <div class="paper-controls" aria-label="Filter papers by topic" hidden>
@@ -484,15 +514,28 @@
         </section>
     </main>
 
-    <dialog class="cat-dialog" id="catPopover" aria-labelledby="catTitle">
-        <button class="cat-close" type="button" aria-label="Close attosecond cat popup">×</button>
-        <img data-src="assets/attosecond-schrodinger-cat.gif" alt="Attosecond Schrödinger cat animation">
-        <div>
+    <dialog class="cat-dialog" id="catPopover" aria-labelledby="catTitle" aria-describedby="cat-description">
+        <button class="cat-close" type="button" aria-label="Close cat dialog">×</button>
+        <img data-src="assets/attosecond-schrodinger-cat.gif" width="260" height="260" alt="Animated cat with a soft X-ray wave passing overhead">
+        <div class="cat-copy">
             <p class="eyebrow">Bonus Eigenstate</p>
             <h2 id="catTitle">Attosecond Schrödinger cat</h2>
-            <p>It is simultaneously a joke and not a joke until you press the button.</p>
+            <p id="cat-description">It is simultaneously a joke and not a joke until you press the button.</p>
             <button class="button primary cat-collapse" type="button" autofocus>Collapse wavefunction</button>
         </div>
+        <details class="cat-asides">
+            <summary>Notes from the silicon intern</summary>
+            <dl>
+                <dt>Attosecond science</dt>
+                <dd>AI aside: even the agent's latency feels embarrassed by an attosecond.</dd>
+                <dt>Soft X-ray and EUV physics</dt>
+                <dd>AI aside: finally, a wavelength short enough to inspect the agent's hidden layers.</dd>
+                <dt>Laser technology</dt>
+                <dd>AI aside: alignment is easier when the beam actually agrees to be aligned.</dd>
+                <dt>Light–matter interaction</dt>
+                <dd>AI aside: a classical field and a quantum system walk into a Hamiltonian.</dd>
+            </dl>
+        </details>
     </dialog>
 
     <footer class="site-footer">
@@ -510,7 +553,7 @@
 
     <script src="benzene-film.js?v=20261204-edition"></script>
     <script src="section-rows.js?v=20261204-edition"></script>
-    <script src="script.js?v=20261204-landscape"></script>
+    <script src="script.js?v=20261204-career-line"></script>
 </body>
 </html>
 

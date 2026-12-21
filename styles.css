@@ -2070,6 +2070,91 @@ html:has(.home-page) { scroll-padding-top: var(--mast-height, 4rem); }
     transform-origin: right center;
     transform: scale(calc(1 - var(--film-inset, .07) * (1 - var(--research-arrival, 1))));
 }
+.preprints {
+    background: #721c22;
+    color: #fff9ef;
+}
+.preprints-inner {
+    width: var(--desktop-frame, calc(100% - 2 * var(--page-inset)));
+    margin-inline: auto;
+    padding-block: clamp(1.8rem, 3.3vw, 4rem);
+}
+.preprints-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #c1837d;
+}
+.preprints-heading h2 {
+    margin: 0;
+    font: 800 .76rem/1.4 system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+}
+.preprints a, .preprints-backlink {
+    font-size: .9rem;
+    font-weight: 650;
+    text-underline-offset: .24em;
+    text-decoration-thickness: 1px;
+}
+.preprints a:focus-visible { outline-color: currentColor; }
+.preprint-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 5vw, 6rem);
+    margin-top: clamp(1.4rem, 2.2vw, 2.5rem);
+}
+.preprint-pair article {
+    position: relative;
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    justify-items: start;
+    row-gap: .85rem;
+}
+.preprint-pair p {
+    margin: 0;
+    max-width: 60ch;
+    color: #fce6db;
+    text-wrap: pretty;
+}
+.preprint-pair .preprint-meta {
+    color: #f6cbba;
+    font-size: .86rem;
+}
+.preprint-pair h3 {
+    margin: 0;
+    font: 400 clamp(1.9rem, 2.8vw, 3.35rem)/1.05 var(--serif);
+    letter-spacing: -.015em;
+    text-wrap: balance;
+}
+.preprint-id::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.preprint-id span { display: inline-block; margin-left: .2em; }
+.preprint-id:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+    .preprint-id span { transition: transform .2s; }
+    .preprint-id:is(:hover, :focus-visible) span { transform: translate(.16em, -.16em); }
+}
+@media (max-width: 760px) {
+    .preprint-pair { grid-template-columns: minmax(0, 1fr); }
+    .preprint-pair article + article {
+        border-top: 1px solid #c1837d;
+        margin-top: 1.65rem;
+        padding-top: 1.65rem;
+    }
+}
+@media print {
+    .preprints { background: white; }
+    .preprints, .preprints .preprint-pair p { color: black; }
+    .preprint-pair article { break-inside: avoid; }
+}
 .research-more {
     padding-block: clamp(3.2rem, 8vw, 8.5rem);
 }

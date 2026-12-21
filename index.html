@@ -28,7 +28,7 @@
     <link rel="icon" href="assets/pulse-icon-32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="assets/attosecond-pulse.svg" type="image/svg+xml" sizes="any">
     <link rel="apple-touch-icon" href="assets/pulse-touch-180.png" sizes="180x180">
-    <link rel="stylesheet" href="styles.css?v=20261204-lcls">
+    <link rel="stylesheet" href="styles.css?v=20261220-preprints">
     <link rel="stylesheet" href="section-rows.css?v=20261204-research-sidebar">
     <script type="application/ld+json">
     {
@@ -36,7 +36,7 @@
         "@type": "ProfilePage",
         "name": "Federico Vismarra | Attosecond Science",
         "url": "https://fedefirefox.github.io/federico.vismarra.myquantumreality/",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-20",
         "mainEntity": {
             "@type": "Person",
             "@id": "https://fedefirefox.github.io/federico.vismarra.myquantumreality/#federico-vismarra",
@@ -153,12 +153,34 @@
                     <div class="current-research">
                         <h2 id="research-title">Attosecond Science and Ultrafast <span>X-ray Physics</span></h2>
                         <p>At SLAC, I use the <a href="https://lcls.slac.stanford.edu/overview">Linac Coherent Light Source (LCLS)</a> to follow electrons in motion. This free-electron laser can deliver a trillion watts of peak power in a soft X-ray flash lasting just a few hundred attoseconds. In a pump–probe experiment, one pulse excites the sample and a second probes it. Changing the delay lets us watch the electronic response unfold!</p>
-                        <a href="#publications">Explore selected papers <span aria-hidden="true">↘</span></a>
+                        <a href="#preprints">Explore latest preprints <span aria-hidden="true">↘</span></a>
                     </div>
                     <figure class="research-film" role="img" aria-label="Illustration of a soft X-ray pulse crossing benzene and a photoelectron leaving the ring.">
                         <img class="film-impact" src="assets/benzene-interaction-poster.webp" width="960" height="600" alt="">
                         <canvas class="film-sequence" width="960" height="600" aria-hidden="true" hidden></canvas>
                     </figure>
+                </div>
+            </div>
+        </section>
+        <section class="preprints" id="preprints" aria-labelledby="preprints-heading">
+            <div class="preprints-inner">
+                <div class="preprints-heading">
+                    <h2 id="preprints-heading">Latest preprints</h2>
+                    <a href="#publications">Selected publications <span aria-hidden="true">↘</span></a>
+                </div>
+                <div class="preprint-pair">
+                    <article>
+                        <p class="preprint-meta">Federico Vismarra et al. · <time datetime="2026-12-18">18 Dec 2026</time></p>
+                        <h3 id="auqchem-title">Agentic quantum chemistry for predicting ultrafast molecular observables</h3>
+                        <p>With AUQChem, a researcher guides an AI agent through molecular simulations to predict the signals measured in ultrafast experiments.</p>
+                        <a class="preprint-id" id="auqchem-link" href="https://arxiv.org/abs/2612.30509" aria-labelledby="auqchem-title auqchem-link">arXiv:2612.30509 <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article>
+                        <p class="preprint-meta">Federico Vismarra et al. · <time datetime="2026-12-16">16 Dec 2026</time></p>
+                        <h3 id="electron-beams-title">Strong Matter–Matter Interaction Driven by Attosecond Relativistic Electron Beams</h3>
+                        <p>For dense attosecond electron bunches, we calculate atomic ionization probabilities over 100 times the first-order prediction.</p>
+                        <a class="preprint-id" id="electron-beams-link" href="https://arxiv.org/abs/2612.25693" aria-labelledby="electron-beams-title electron-beams-link">arXiv:2612.25693 <span aria-hidden="true">↗</span></a>
+                    </article>
                 </div>
             </div>
         </section>
@@ -202,6 +224,7 @@
                 </article>
                 <details id="publications">
                     <summary id="publications-heading">Selected publications</summary>
+                    <a class="preprints-backlink" href="#preprints">Latest preprints <span aria-hidden="true">↑</span></a>
                     <div class="publication-controls" id="publication-controls" hidden>
                         <label>Topic
                             <select id="publication-topic" aria-controls="publication-list">
